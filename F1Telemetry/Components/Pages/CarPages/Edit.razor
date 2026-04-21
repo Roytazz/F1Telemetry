@@ -1,0 +1,104 @@
+@page "/cars/edit"
+@using Microsoft.EntityFrameworkCore
+@using F1Telemetry.Models
+@inject IDbContextFactory<F1Telemetry.Database.F1TelemetryContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Edit</PageTitle>
+
+<h1>Edit</h1>
+
+<h2>Car</h2>
+<hr />
+@if (Car is null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-4">
+            <EditForm method="post" Model="Car" OnValidSubmit="UpdateCar" FormName="edit" Enhance>
+                <DataAnnotationsValidator />
+                <ValidationSummary role="alert"/>
+                <input type="hidden" name="Car.Id" value="@Car.Id" />
+                <!--<div class="mb-3">
+                    <label for="driver" class="form-label">Driver:</label>
+                    <InputText id="driver" @bind-Value="Car.Driver" class="form-control" />
+                    <ValidationMessage For="() => Car.Driver" class="text-danger" />
+                </div>-->
+                <div class="mb-3">
+                    <label for="drivedid" class="form-label">DrivedId:</label>
+                    <InputNumber id="drivedid" @bind-Value="Car.DrivedId" class="form-control" />
+                    <ValidationMessage For="() => Car.DrivedId" class="text-danger" />
+                </div>
+                <!--<div class="mb-3">
+                    <label for="team" class="form-label">Team:</label>
+                    <InputText id="team" @bind-Value="Car.Team" class="form-control" />
+                    <ValidationMessage For="() => Car.Team" class="text-danger" />
+                </div>-->
+                <div class="mb-3">
+                    <label for="teamid" class="form-label">TeamId:</label>
+                    <InputNumber id="teamid" @bind-Value="Car.TeamId" class="form-control" />
+                    <ValidationMessage For="() => Car.TeamId" class="text-danger" />
+                </div>
+                <button type="submit" class="btn btn-primary">Save</button>
+            </EditForm>
+        </div>
+    </div>
+}
+
+<div>
+    <a href="/cars">Back to List</a>
+</div>
+
+@code {
+    [SupplyParameterFromQuery]
+    private int Id { get; set; }
+
+    [SupplyParameterFromForm]
+    private Car? Car { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        Car ??= await context.Car.FirstOrDefaultAsync(m => m.Id == Id);
+
+        if (Car is null)
+        {
+            NavigationManager.NotFound();
+        }
+    }
+
+    // To protect from overposting attacks, enable the specific properties you want to bind to.
+    // For more information, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task UpdateCar()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.Attach(Car!).State = EntityState.Modified;
+
+        try
+        {
+            await context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            if (!CarExists(Car!.Id))
+            {
+                NavigationManager.NotFound();
+            }
+            else
+            {
+                throw;
+            }
+        }
+
+        NavigationManager.NavigateTo("/cars");
+    }
+
+    private bool CarExists(int id)
+    {
+        using var context = DbFactory.CreateDbContext();
+        return context.Car.Any(e => e.Id == id);
+    }
+}

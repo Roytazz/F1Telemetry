@@ -1,0 +1,66 @@
+@page "/races/create"
+@using Microsoft.EntityFrameworkCore
+@using F1Telemetry.Models
+@inject IDbContextFactory<F1Telemetry.Database.F1TelemetryContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Create</PageTitle>
+
+<h1>Create</h1>
+
+<h2>Race</h2>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <EditForm method="post" Model="Race" OnValidSubmit="AddRace" FormName="create" Enhance>
+            <DataAnnotationsValidator />
+            <ValidationSummary class="text-danger" role="alert"/>
+            <div class="mb-3">
+                <label for="date" class="form-label">Date:</label> 
+                <InputDate id="date" @bind-Value="Race.Date" class="form-control" /> 
+                <ValidationMessage For="() => Race.Date" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="trackid" class="form-label">Track:</label> 
+                <InputSelect @bind-Value="Race.TrackId" class="form-control">
+                    <option value="">-- Select Track --</option>
+                    @foreach (var track in Tracks)
+                    {
+                        <option value="@track.Id">@track.Name</option>
+                    }
+                </InputSelect>
+                <ValidationMessage For="() => Race.TrackId" class="text-danger" /> 
+            </div>         
+            <button type="submit" class="btn btn-primary">Create</button>
+        </EditForm>
+    </div>
+</div>
+
+<div>
+    <a href="/races">Back to List</a>
+</div>
+
+@code {
+    [SupplyParameterFromForm]
+    private Race Race { get; set; } = default!;
+
+    private IEnumerable<Track> Tracks { get; set; } = Enumerable.Empty<Track>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        Race ??= new();
+        using (F1Telemetry.Database.F1TelemetryContext context = DbFactory.CreateDbContext())
+        {
+            Tracks = await context.Track.ToListAsync();
+        }
+    }
+
+    // To protect from overposting attacks, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task AddRace()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.Race.Add(Race);
+        await context.SaveChangesAsync();
+        NavigationManager.NavigateTo("/races");
+    }
+}

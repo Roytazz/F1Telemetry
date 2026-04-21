@@ -1,0 +1,66 @@
+@page "/cars/create"
+@using Microsoft.EntityFrameworkCore
+@using F1Telemetry.Models
+@inject IDbContextFactory<F1Telemetry.Database.F1TelemetryContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Create</PageTitle>
+
+<h1>Create</h1>
+
+<h2>Car</h2>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <EditForm method="post" Model="Car" OnValidSubmit="AddCar" FormName="create" Enhance>
+            <DataAnnotationsValidator />
+            <ValidationSummary class="text-danger" role="alert"/>
+            <!--<div class="mb-3">
+                <label for="driver" class="form-label">Driver:</label> 
+                <InputText id="driver" @bind-Value="Car.Driver" class="form-control" /> 
+                <ValidationMessage For="() => Car.Driver" class="text-danger" /> 
+            </div>        -->
+            <div class="mb-3">
+                <label for="drivedid" class="form-label">DrivedId:</label> 
+                <InputNumber id="drivedid" @bind-Value="Car.DrivedId" class="form-control" /> 
+                <ValidationMessage For="() => Car.DrivedId" class="text-danger" /> 
+            </div>        
+            <!--<div class="mb-3">
+                <label for="team" class="form-label">Team:</label> 
+                <InputText id="team" @bind-Value="Car.Team" class="form-control" /> 
+                <ValidationMessage For="() => Car.Team" class="text-danger" /> 
+            </div>   -->     
+            <div class="mb-3">
+                <label for="teamid" class="form-label">TeamId:</label> 
+                <InputNumber id="teamid" @bind-Value="Car.TeamId" class="form-control" /> 
+                <ValidationMessage For="() => Car.TeamId" class="text-danger" /> 
+            </div>        
+            <!--<div class="mb-3">
+                <label for="laptimes" class="form-label">LapTimes:</label> 
+                <InputText id="laptimes" @bind-Value="Car.LapTimes" class="form-control" /> 
+                <ValidationMessage For="() => Car.LapTimes" class="text-danger" /> 
+            </div> -->        
+            <button type="submit" class="btn btn-primary">Create</button>
+        </EditForm>
+    </div>
+</div>
+
+<div>
+    <a href="/cars">Back to List</a>
+</div>
+
+@code {
+    [SupplyParameterFromForm]
+    private Car Car { get; set; } = default!;
+
+    protected override void OnInitialized() => Car ??= new();
+
+    // To protect from overposting attacks, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task AddCar()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.Car.Add(Car);
+        await context.SaveChangesAsync();
+        NavigationManager.NavigateTo("/cars");
+    }
+}

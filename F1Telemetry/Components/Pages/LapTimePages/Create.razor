@@ -1,0 +1,71 @@
+@page "/laptimes/create"
+@using Microsoft.EntityFrameworkCore
+@using F1Telemetry.Models
+@inject IDbContextFactory<F1Telemetry.Database.F1TelemetryContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Create</PageTitle>
+
+<h1>Create</h1>
+
+<h2>LapTime</h2>
+<hr />
+<!--<div class="row">
+    <div class="col-md-4">
+        <EditForm method="post" Model="LapTime" OnValidSubmit="AddLapTime" FormName="create" Enhance>
+            <DataAnnotationsValidator />
+            <ValidationSummary class="text-danger" role="alert"/>
+            <div class="mb-3">
+                <label for="driver" class="form-label">Driver:</label> 
+                <InputText id="driver" @bind-Value="LapTime.Driver" class="form-control" /> 
+                <ValidationMessage For="() => LapTime.Driver" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="driverid" class="form-label">DriverId:</label> 
+                <InputNumber id="driverid" @bind-Value="LapTime.DriverId" class="form-control" /> 
+                <ValidationMessage For="() => LapTime.DriverId" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="sector1time" class="form-label">Sector1Time:</label> 
+                <InputNumber id="sector1time" @bind-Value="LapTime.Sector1Time" class="form-control" /> 
+                <ValidationMessage For="() => LapTime.Sector1Time" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="sector2time" class="form-label">Sector2Time:</label> 
+                <InputNumber id="sector2time" @bind-Value="LapTime.Sector2Time" class="form-control" /> 
+                <ValidationMessage For="() => LapTime.Sector2Time" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="sector3time" class="form-label">Sector3Time:</label> 
+                <InputNumber id="sector3time" @bind-Value="LapTime.Sector3Time" class="form-control" /> 
+                <ValidationMessage For="() => LapTime.Sector3Time" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="totaltime" class="form-label">TotalTime:</label> 
+                <InputNumber id="totaltime" @bind-Value="LapTime.TotalTime" class="form-control" /> 
+                <ValidationMessage For="() => LapTime.TotalTime" class="text-danger" /> 
+            </div>        
+            <button type="submit" class="btn btn-primary">Create</button>
+        </EditForm>
+    </div>
+</div>-->
+
+<div>
+    <a href="/laptimes">Back to List</a>
+</div>
+
+@code {
+    [SupplyParameterFromForm]
+    private LapTime LapTime { get; set; } = default!;
+
+    protected override void OnInitialized() => LapTime ??= new();
+
+    // To protect from overposting attacks, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task AddLapTime()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.LapTime.Add(LapTime);
+        await context.SaveChangesAsync();
+        NavigationManager.NavigateTo("/laptimes");
+    }
+}

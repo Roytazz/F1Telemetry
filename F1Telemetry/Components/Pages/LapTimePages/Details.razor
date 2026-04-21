@@ -1,0 +1,56 @@
+@page "/laptimes/details"
+@using Microsoft.EntityFrameworkCore
+@using F1Telemetry.Models
+@inject IDbContextFactory<F1Telemetry.Database.F1TelemetryContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Details</PageTitle>
+
+<h1>Details</h1>
+
+<div>
+    <h2>LapTime</h2>
+    <hr />
+    @if (laptime is null)
+    {
+        <p><em>Loading...</em></p>
+    }
+    else {
+        <dl class="row">
+            <dt class="col-sm-2">Driver</dt>
+            <dd class="col-sm-10">@laptime.Driver</dd>
+            <dt class="col-sm-2">DriverId</dt>
+            <dd class="col-sm-10">@laptime.DriverId</dd>
+            <dt class="col-sm-2">Sector1Time</dt>
+            <dd class="col-sm-10">@laptime.Sector1Time</dd>
+            <dt class="col-sm-2">Sector2Time</dt>
+            <dd class="col-sm-10">@laptime.Sector2Time</dd>
+            <dt class="col-sm-2">Sector3Time</dt>
+            <dd class="col-sm-10">@laptime.Sector3Time</dd>
+            <dt class="col-sm-2">TotalTime</dt>
+            <dd class="col-sm-10">@laptime.TotalTime</dd>
+        </dl>
+        <div>
+            <a href="@($"/laptimes/edit?id={laptime.Id}")">Edit</a> |
+            <a href="@($"/laptimes")">Back to List</a>
+        </div>
+    }
+</div>
+
+@code {
+    private LapTime? laptime;
+
+    [SupplyParameterFromQuery]
+    private int Id { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        laptime = await context.LapTime.FirstOrDefaultAsync(m => m.Id == Id);
+
+        if (laptime is null)
+        {
+            NavigationManager.NotFound();
+        }
+    }
+}

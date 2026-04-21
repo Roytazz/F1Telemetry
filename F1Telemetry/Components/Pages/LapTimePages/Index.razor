@@ -1,0 +1,42 @@
+@page "/laptimes"
+@using Microsoft.AspNetCore.Components.QuickGrid
+@using Microsoft.EntityFrameworkCore
+@using F1Telemetry.Models
+@using F1Telemetry.Database
+@implements IAsyncDisposable
+@inject IDbContextFactory<F1Telemetry.Database.F1TelemetryContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Index</PageTitle>
+
+<h1>Index</h1>
+
+<p>
+    <a href="laptimes/create">Create New</a>
+</p>
+
+<QuickGrid Class="table" Items="context.LapTime">
+    <PropertyColumn Property="laptime => laptime.Driver" />
+    <PropertyColumn Property="laptime => laptime.DriverId" />
+    <PropertyColumn Property="laptime => laptime.Sector1Time" />
+    <PropertyColumn Property="laptime => laptime.Sector2Time" />
+    <PropertyColumn Property="laptime => laptime.Sector3Time" />
+    <PropertyColumn Property="laptime => laptime.TotalTime" />
+
+    <TemplateColumn Context="laptime">
+        <a href="@($"laptimes/edit?id={laptime.Id}")">Edit</a> |
+        <a href="@($"laptimes/details?id={laptime.Id}")">Details</a> |
+        <a href="@($"laptimes/delete?id={laptime.Id}")">Delete</a>
+    </TemplateColumn>
+</QuickGrid>
+
+@code {
+    private F1TelemetryContext context = default!;
+
+    protected override void OnInitialized()
+    {
+        context = DbFactory.CreateDbContext();
+    }
+
+    public async ValueTask DisposeAsync() => await context.DisposeAsync();
+}

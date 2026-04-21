@@ -1,0 +1,41 @@
+@page "/races"
+@using Microsoft.AspNetCore.Components.QuickGrid
+@using Microsoft.EntityFrameworkCore
+@using F1Telemetry.Models
+@using F1Telemetry.Database
+@implements IAsyncDisposable
+@inject IDbContextFactory<F1Telemetry.Database.F1TelemetryContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Index</PageTitle>
+
+<h1>Index</h1>
+
+<p>
+    <a href="races/create">Create New</a>
+</p>
+
+<QuickGrid Class="table" Items="context.Race">
+    <PropertyColumn Property="race => race.Date" />
+    <PropertyColumn Property="race => race.Track" />
+    <PropertyColumn Property="race => race.TrackId" />
+    <PropertyColumn Property="race => race.CarPositions" />
+    <PropertyColumn Property="race => race.Cars" />
+
+    <TemplateColumn Context="race">
+        <a href="@($"races/edit?id={race.Id}")">Edit</a> |
+        <a href="@($"races/details?id={race.Id}")">Details</a> |
+        <a href="@($"races/delete?id={race.Id}")">Delete</a>
+    </TemplateColumn>
+</QuickGrid>
+
+@code {
+    private F1TelemetryContext context = default!;
+
+    protected override void OnInitialized()
+    {
+        context = DbFactory.CreateDbContext();
+    }
+
+    public async ValueTask DisposeAsync() => await context.DisposeAsync();
+}

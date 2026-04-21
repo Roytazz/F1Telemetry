@@ -1,0 +1,72 @@
+@page "/tracks/create"
+@using F1Telemetry.Database
+@using Microsoft.EntityFrameworkCore
+@using F1Telemetry.Models
+@inject IDbContextFactory<F1TelemetryContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Create</PageTitle>
+
+<h1>Create</h1>
+
+<h2>Track</h2>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <EditForm method="post" Model="Track" OnValidSubmit="AddTrack" FormName="create" Enhance>
+            <DataAnnotationsValidator />
+            <ValidationSummary class="text-danger" role="alert"/>
+            <div class="mb-3">
+                <label for="name" class="form-label">Name:</label> 
+                <InputText id="name" @bind-Value="Track.Name" class="form-control" /> 
+                <ValidationMessage For="() => Track.Name" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="distance" class="form-label">Distance:</label> 
+                <InputNumber id="distance" @bind-Value="Track.Distance" class="form-control" /> 
+                <ValidationMessage For="() => Track.Distance" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="pitstoptime" class="form-label">PitStopTime:</label> 
+                <InputNumber id="pitstoptime" @bind-Value="Track.PitStopTime" class="form-control" /> 
+                <ValidationMessage For="() => Track.PitStopTime" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="tirewearindex" class="form-label">TireWearIndex:</label> 
+                <InputNumber id="tirewearindex" @bind-Value="Track.TireWearIndex" class="form-control" /> 
+                <ValidationMessage For="() => Track.TireWearIndex" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="topspeedindex" class="form-label">TopSpeedIndex:</label> 
+                <InputNumber id="topspeedindex" @bind-Value="Track.TopSpeedIndex" class="form-control" /> 
+                <ValidationMessage For="() => Track.TopSpeedIndex" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="cornerindex" class="form-label">CornerIndex:</label> 
+                <InputNumber id="cornerindex" @bind-Value="Track.CornerIndex" class="form-control" /> 
+                <ValidationMessage For="() => Track.CornerIndex" class="text-danger" /> 
+            </div>        
+            <button type="submit" class="btn btn-primary">Create</button>
+        </EditForm>
+    </div>
+</div>
+
+<div>
+    <a href="/tracks">Back to List</a>
+</div>
+
+@code {
+    [SupplyParameterFromForm]
+    private Track Track { get; set; } = default!;
+
+    protected override void OnInitialized() => Track ??= new();
+
+    // To protect from overposting attacks, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task AddTrack()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.Track.Add(Track);
+        await context.SaveChangesAsync();
+        NavigationManager.NavigateTo("/tracks");
+    }
+}

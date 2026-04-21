@@ -1,0 +1,54 @@
+@page "/cars/details"
+@using Microsoft.EntityFrameworkCore
+@using F1Telemetry.Models
+@inject IDbContextFactory<F1Telemetry.Database.F1TelemetryContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Details</PageTitle>
+
+<h1>Details</h1>
+
+<div>
+    <h2>Car</h2>
+    <hr />
+    @if (car is null)
+    {
+        <p><em>Loading...</em></p>
+    }
+    else {
+        <dl class="row">
+            <dt class="col-sm-2">Driver</dt>
+            <dd class="col-sm-10">@car.Driver</dd>
+            <dt class="col-sm-2">DrivedId</dt>
+            <dd class="col-sm-10">@car.DrivedId</dd>
+            <dt class="col-sm-2">Team</dt>
+            <dd class="col-sm-10">@car.Team</dd>
+            <dt class="col-sm-2">TeamId</dt>
+            <dd class="col-sm-10">@car.TeamId</dd>
+            <dt class="col-sm-2">LapTimes</dt>
+            <dd class="col-sm-10">@car.LapTimes</dd>
+        </dl>
+        <div>
+            <a href="@($"/cars/edit?id={car.Id}")">Edit</a> |
+            <a href="@($"/cars")">Back to List</a>
+        </div>
+    }
+</div>
+
+@code {
+    private Car? car;
+
+    [SupplyParameterFromQuery]
+    private int Id { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        car = await context.Car.FirstOrDefaultAsync(m => m.Id == Id);
+
+        if (car is null)
+        {
+            NavigationManager.NotFound();
+        }
+    }
+}
