@@ -1,0 +1,82 @@
+﻿@page "/telemetry"
+@using F1Telemetry.Components.Shared
+@rendermode InteractiveServer
+@implements IDisposable
+
+<h3>TrackLayouts</h3>
+<div class="d-flex flex-column flex-lg-row gap-4">
+    <div>
+        <CircularTrack Cars="@Cars" />
+    </div>
+    <div class="control-panel">
+        <h5>Car positions</h5>
+        <button class="btn btn-primary mb-3" @onclick="AdvanceAllCars">Advance all cars by 1%</button>
+        <div class="list-group">
+            @foreach (var car in Cars)
+            {
+                <div class="list-group-item d-flex justify-content-between align-items-center" @key="car.Id">
+                    <span>@car.Label</span>
+                    <span class="text-muted">@car.Position.ToString("0")%</span>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<CircularTrack.CarPosition> Cars = new()
+    {
+        new("car-1", 0, "#ff4d4d", "Car 1", "🏎"),
+        new("car-2", 25, "#4da6ff", "Car 2", "🚗"),
+        new("car-3", 50, "#f0c000", "Car 3", "🚙"),
+        new("car-4", 75, "#8cff66", "Car 4", "🏁"),
+        new("car-5", 92, "#d56cff", "Car 5", "🚘")
+    };
+
+    private CancellationTokenSource? _autoAdvanceCts;
+
+    protected override Task OnInitializedAsync()
+    {
+        _autoAdvanceCts = new CancellationTokenSource();
+        _ = RunAutoAdvance(_autoAdvanceCts.Token);
+        return Task.CompletedTask;
+    }
+
+    private async Task RunAutoAdvance(CancellationToken cancellationToken)
+    {
+        while (!cancellationToken.IsCancellationRequested)
+        {
+            await Task.Delay(TimeSpan.FromSeconds(0.1), cancellationToken);
+            if (cancellationToken.IsCancellationRequested)
+            {
+                break;
+            }
+
+            AdvanceAllCars();
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private void AdvanceAllCars()
+    {
+        foreach (var car in Cars)
+        {
+            if (car.Position >= 99)
+            {
+                car.JustWrapped = true;
+                car.Position = 0;
+            }
+            else
+            {
+                car.JustWrapped = false;
+                car.Position += 0.1;
+            }
+        }
+    }
+
+    public void Dispose()
+    {
+        _autoAdvanceCts?.Cancel();
+        _autoAdvanceCts?.Dispose();
+    }
+}
