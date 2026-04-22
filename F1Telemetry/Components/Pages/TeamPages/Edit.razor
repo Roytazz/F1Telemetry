@@ -1,6 +1,7 @@
 @page "/teams/edit"
 @inject TeamService TeamService
 @inject NavigationManager NavigationManager
+@rendermode InteractiveServer
 
 <PageTitle>Edit</PageTitle>
 
@@ -16,7 +17,7 @@ else
 {
     <div class="row">
         <div class="col-md-4">
-            <EditForm method="post" Model="Team" OnValidSubmit="UpdateTeam" FormName="edit" Enhance>
+            <EditForm Model="Team" OnValidSubmit="UpdateTeam">
                 <DataAnnotationsValidator />
                 <ValidationSummary role="alert"/>
                 <input type="hidden" name="Team.Id" value="@Team.Id" />
@@ -55,7 +56,7 @@ else
     private int Id { get; set; }
 
     [SupplyParameterFromForm]
-    private Team? Team { get; set; }
+    private TeamDTO? Team { get; set; }
 
     protected override async Task OnInitializedAsync()
     {

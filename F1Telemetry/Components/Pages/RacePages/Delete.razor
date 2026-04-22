@@ -1,6 +1,7 @@
 @page "/races/delete"
 @inject RaceService RaceService
 @inject NavigationManager NavigationManager
+@rendermode InteractiveServer
 
 <PageTitle>Delete</PageTitle>
 
@@ -20,22 +21,14 @@
             <dd class="col-sm-10">@_race.Date</dd>
         </dl>
         <dl class="row">
-            <dt class="col-sm-2">Track</dt>
-            <dd class="col-sm-10">@_race.Track</dd>
-        </dl>
-        <dl class="row">
             <dt class="col-sm-2">TrackId</dt>
-            <dd class="col-sm-10">@_race.TrackId</dd>
+            <dd class="col-sm-10">@_race.Track.Id</dd>
         </dl>
-        <dl class="row">
-            <dt class="col-sm-2">CarPositions</dt>
-            <dd class="col-sm-10">@_race.CarPositions</dd>
-        </dl>
-        <dl class="row">
+        <!--<dl class="row">
             <dt class="col-sm-2">Cars</dt>
             <dd class="col-sm-10">@_race.Cars</dd>
-        </dl>
-        <EditForm method="post" Model="_race" OnValidSubmit="DeleteRace" FormName="delete" Enhance>
+        </dl>-->
+        <EditForm Model="_race" OnValidSubmit="DeleteRace">
             <button type="submit" class="btn btn-danger" disabled="@(_race is null)">Delete</button> |
             <a href="/races">Back to List</a>
         </EditForm>
@@ -43,7 +36,7 @@
 </div>
 
 @code {
-    private Race? _race;
+    private RaceDTO? _race;
 
     [SupplyParameterFromQuery]
     private int Id { get; set; }
@@ -59,7 +52,7 @@
 
     private async Task DeleteRace()
     {
-        await RaceService.Delete(_race!);
+        await RaceService.Delete(Id);
         NavigationManager.NavigateTo("/races");
     }
 }

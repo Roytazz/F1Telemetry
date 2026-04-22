@@ -23,9 +23,9 @@
             <dd class="col-sm-10">@_team.Icon</dd>
             <dt class="col-sm-2">PerformanceIndex</dt>
             <dd class="col-sm-10">@_team.PerformanceIndex</dd>
-            <dt class="col-sm-2">Cars</dt>
+            <!--<dt class="col-sm-2">Cars</dt>
             <dd class="col-sm-10">@_team.Cars</dd>
-            <!--<dt class="col-sm-2">Drivers</dt>
+            <dt class="col-sm-2">Drivers</dt>
             <dd class="col-sm-10">@_team.Drivers</dd>-->
         </dl>
         <div>
@@ -36,7 +36,7 @@
 </div>
 
 @code {
-    private Team? _team;
+    private TeamDTO? _team;
 
     [SupplyParameterFromQuery]
     private int Id { get; set; }

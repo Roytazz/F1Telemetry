@@ -1,9 +1,10 @@
 using System;
 using System.ComponentModel.DataAnnotations.Schema;
+using F1Telemetry.Shared.DTOs;
 
 namespace F1Telemetry.Api.Models;
 
-public class Team : IModelWithId
+public class Team : IModelWithId, IMapper<Team, TeamDTO>
 {
     public int Id { get; set; }
 
@@ -15,12 +16,21 @@ public class Team : IModelWithId
 
     public double PerformanceIndex { get; set; }
 
-    [NotMapped]
-    public IEnumerable<Car> Cars { get; } = Enumerable.Empty<Car>();
-    
-    [NotMapped]
-    public IEnumerable<Driver> Drivers => 
-        Cars.Select(x => x.Driver)
-            .Where(x => x != null)
-            .Cast<Driver>();
+    public Team MapFromDTO(TeamDTO dto) => new Team
+    {
+        Id = dto.Id,
+        Name = dto.Name,
+        Color = dto.Color,
+        Icon = dto.Icon,
+        PerformanceIndex = dto.PerformanceIndex
+    };
+
+    public TeamDTO MapToDTO(Team model) => new TeamDTO
+    {
+        Id = model.Id,
+        Name = model.Name,
+        Color = model.Color,
+        Icon = model.Icon,
+        PerformanceIndex = model.PerformanceIndex
+    };
 }

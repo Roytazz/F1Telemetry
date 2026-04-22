@@ -2,8 +2,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using F1Telemetry.Api.Models;
 using F1Telemetry.Api.Database;
-using F1Telemetry.Api.Controllers;
 using F1Telemetry.Shared.DTOs;
+
+namespace F1Telemetry.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]

@@ -1,6 +1,7 @@
 @page "/tracks/delete"
 @inject TrackService TrackService
 @inject NavigationManager NavigationManager
+@rendermode InteractiveServer
 
 <PageTitle>Delete</PageTitle>
 
@@ -39,7 +40,7 @@
             <dt class="col-sm-2">CornerIndex</dt>
             <dd class="col-sm-10">@_track.CornerIndex</dd>
         </dl>
-        <EditForm method="post" Model="_track" OnValidSubmit="DeleteTrack" FormName="delete" Enhance>
+        <EditForm Model="_track" OnValidSubmit="DeleteTrack">
             <button type="submit" class="btn btn-danger" disabled="@(_track is null)">Delete</button> |
             <a href="/tracks">Back to List</a>
         </EditForm>
@@ -47,7 +48,7 @@
 </div>
 
 @code {
-    private Track? _track;
+    private TrackDTO? _track;
 
     [SupplyParameterFromQuery]
     private int Id { get; set; }
@@ -63,7 +64,7 @@
 
     private async Task DeleteTrack()
     {
-        await TrackService.Delete(_track!);
+        await TrackService.Delete(Id);
         NavigationManager.NavigateTo("/tracks");
     }
 }

@@ -1,6 +1,7 @@
 @page "/tracks/edit"
 @inject TrackService TrackService
 @inject NavigationManager NavigationManager
+@rendermode InteractiveServer
 
 <PageTitle>Edit</PageTitle>
 
@@ -16,7 +17,7 @@ else
 {
     <div class="row">
         <div class="col-md-4">
-            <EditForm method="post" Model="Track" OnValidSubmit="UpdateTrack" FormName="edit" Enhance>
+            <EditForm Model="Track" OnValidSubmit="UpdateTrack">
                 <DataAnnotationsValidator />
                 <ValidationSummary role="alert"/>
                 <input type="hidden" name="Track.Id" value="@Track.Id" />
@@ -65,7 +66,7 @@ else
     private int Id { get; set; }
 
     [SupplyParameterFromForm]
-    private Track? Track { get; set; }
+    private TrackDTO? Track { get; set; }
 
     protected override async Task OnInitializedAsync()
     {

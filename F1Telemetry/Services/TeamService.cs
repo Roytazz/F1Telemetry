@@ -1,12 +1,10 @@
-using F1Telemetry.Database;
-using F1Telemetry.Models;
-using Microsoft.EntityFrameworkCore;
+using F1Telemetry.Shared.DTOs;
 
 namespace F1Telemetry.Services;
 
-public class TeamService : BaseCrudService<Team>
+public class TeamService : BaseAPIService<TeamDTO>
 {
-    public TeamService(IDbContextFactory<F1TelemetryContext> dbFactory) : base(dbFactory)
+    public TeamService(IHttpClientFactory factory) : base(factory, "teams")
     {
     }
 }

@@ -1,10 +1,11 @@
 using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using F1Telemetry.Shared.DTOs;
 
 namespace F1Telemetry.Api.Models;
 
-public class LapTime : IModelWithId
+public class LapTime : IModelWithId, IMapper<LapTime, LapTimeDTO>
 {
     public int Id { get; set; }
 
@@ -18,4 +19,14 @@ public class LapTime : IModelWithId
     
     [NotMapped]
     public double TotalTime => Sector1Time + Sector2Time + Sector3Time;
+
+    public LapTime MapFromDTO(LapTimeDTO dto)
+    {
+        throw new NotImplementedException();
+    }
+
+    public LapTimeDTO MapToDTO(LapTime model)
+    {
+        throw new NotImplementedException();
+    }
 }

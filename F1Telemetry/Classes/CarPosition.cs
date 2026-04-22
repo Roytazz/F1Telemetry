@@ -2,12 +2,12 @@ using System;
 using System.ComponentModel.DataAnnotations.Schema;
 using F1Telemetry.Shared.DTOs;
 
-namespace F1Telemetry.Models;
+namespace F1Telemetry.Classes;
 
 [NotMapped]
 public class CarPosition
 {
-    public Car Car { get; set; }
+    public CarDTO Car { get; set; }
 
     public double Position { get; set; }
 
@@ -17,10 +17,10 @@ public class CarPosition
 
     public CarPosition(int id, string name, double position, string color, string icon)
     {
-        Car = new Car {
+        Car = new CarDTO {
             Id = id, 
             Driver = new DriverDTO { Name = id.ToString(), Abbriviation = id.ToString() },
-            Team = new Team { Color = color }
+            Team = new TeamDTO { Color = color }
         };
         Position = position;
         Icon = icon;

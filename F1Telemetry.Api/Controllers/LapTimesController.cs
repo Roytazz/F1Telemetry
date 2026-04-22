@@ -1,0 +1,16 @@
+using F1Telemetry.Api.Database;
+using F1Telemetry.Api.Models;
+using F1Telemetry.Shared.DTOs;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
+namespace F1Telemetry.Api.Controllers;
+
+[ApiController]
+[Route("api/[controller]")]
+public class LapTimesController : BaseController<LapTime, LapTimeDTO>
+{
+    public LapTimesController(IDbContextFactory<F1TelemetryDbContext> dbFactory) : base(dbFactory)
+    {
+    }
+}

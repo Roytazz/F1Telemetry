@@ -1,12 +1,10 @@
-using F1Telemetry.Database;
-using F1Telemetry.Models;
-using Microsoft.EntityFrameworkCore;
+using F1Telemetry.Shared.DTOs;
 
 namespace F1Telemetry.Services;
 
-public class LapTimeService : BaseCrudService<LapTime>
+public class LapTimeService : BaseAPIService<LapTimeDTO>
 {
-    public LapTimeService(IDbContextFactory<F1TelemetryContext> dbFactory) : base(dbFactory)
+    public LapTimeService(IHttpClientFactory factory) : base(factory, "lapTimes")
     {
     }
 }

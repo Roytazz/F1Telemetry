@@ -28,7 +28,7 @@ public class BaseController<TModel, TDTO> : ControllerBase where TModel : class,
     }
 
     [HttpPost]
-    public async Task<ActionResult> Create([FromBody] TDTO dto)
+    public virtual async Task<ActionResult> Create([FromBody] TDTO dto)
     {
         return await ExecuteAsync(async (context) =>
         {
@@ -41,7 +41,7 @@ public class BaseController<TModel, TDTO> : ControllerBase where TModel : class,
     }
 
     [HttpDelete("{id:int}")]
-    public async Task<ActionResult> Delete(int id)
+    public virtual async Task<ActionResult> Delete(int id)
     {
         return await ExecuteAsync(async (context) =>
         {
@@ -61,7 +61,7 @@ public class BaseController<TModel, TDTO> : ControllerBase where TModel : class,
     }
 
     [HttpGet("exists/{id:int}")]
-    public async Task<ActionResult<bool>> Exists(int id)
+    public virtual async Task<ActionResult<bool>> Exists(int id)
     {
         return await ExecuteAsync(async (context) =>
         {
@@ -102,7 +102,7 @@ public class BaseController<TModel, TDTO> : ControllerBase where TModel : class,
     }
 
     [HttpPut]
-    public async Task<ActionResult> Update([FromBody] TDTO dto)
+    public virtual async Task<ActionResult> Update([FromBody] TDTO dto)
     {
         return await ExecuteAsync(async (context) =>
         {

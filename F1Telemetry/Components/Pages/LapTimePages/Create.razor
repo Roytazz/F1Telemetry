@@ -1,8 +1,7 @@
 @page "/laptimes/create"
-@using Microsoft.EntityFrameworkCore
-@using F1Telemetry.Models
-@inject IDbContextFactory<F1Telemetry.Database.F1TelemetryContext> DbFactory
+@inject LapTimeService LapTimeService
 @inject NavigationManager NavigationManager
+@rendermode InteractiveServer
 
 <PageTitle>Create</PageTitle>
 
@@ -12,7 +11,7 @@
 <hr />
 <!--<div class="row">
     <div class="col-md-4">
-        <EditForm method="post" Model="LapTime" OnValidSubmit="AddLapTime" FormName="create" Enhance>
+        <EditForm Model="LapTime" OnValidSubmit="AddLapTime">
             <DataAnnotationsValidator />
             <ValidationSummary class="text-danger" role="alert"/>
             <div class="mb-3">
@@ -55,17 +54,14 @@
 </div>
 
 @code {
-    [SupplyParameterFromForm]
-    private LapTime LapTime { get; set; } = default!;
+    private LapTimeDTO LapTime { get; set; } = default!;
 
-    protected override void OnInitialized() => LapTime ??= new();
+    protected override void OnInitialized() => LapTime ??= new LapTimeDTO() { Driver = new DriverDTO() };
 
-    // To protect from overposting attacks, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
     private async Task AddLapTime()
     {
-        using var context = DbFactory.CreateDbContext();
-        context.LapTime.Add(LapTime);
-        await context.SaveChangesAsync();
+        
+        await LapTimeService.Create(LapTime);
         NavigationManager.NavigateTo("/laptimes");
     }
 }

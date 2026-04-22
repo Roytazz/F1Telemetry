@@ -2,6 +2,7 @@
 @inject TrackService TrackService
 @inject RaceService RaceService
 @inject NavigationManager NavigationManager
+@rendermode InteractiveServer
 
 <PageTitle>Create</PageTitle>
 
@@ -11,7 +12,7 @@
 <hr />
 <div class="row">
     <div class="col-md-4">
-        <EditForm method="post" Model="Race" OnValidSubmit="AddRace" FormName="create" Enhance>
+        <EditForm Model="Race" OnValidSubmit="AddRace">
             <DataAnnotationsValidator />
             <ValidationSummary class="text-danger" role="alert"/>
             <div class="mb-3">
@@ -21,14 +22,14 @@
             </div>        
             <div class="mb-3">
                 <label for="trackid" class="form-label">Track:</label> 
-                <InputSelect @bind-Value="Race.TrackId" class="form-control">
+                <InputSelect @bind-Value="Race.Track.Id" class="form-control">
                     <option value="">-- Select Track --</option>
-                    @foreach (var track in Tracks)
+                    @foreach (TrackDTO track in Tracks)
                     {
                         <option value="@track.Id">@track.Name</option>
                     }
                 </InputSelect>
-                <ValidationMessage For="() => Race.TrackId" class="text-danger" /> 
+                <ValidationMessage For="() => Race.Track.Id" class="text-danger" /> 
             </div>         
             <button type="submit" class="btn btn-primary">Create</button>
         </EditForm>
@@ -40,14 +41,13 @@
 </div>
 
 @code {
-    [SupplyParameterFromForm]
-    private Race Race { get; set; } = default!;
+    private RaceDTO Race { get; set; } = default!;
 
-    private IEnumerable<Track> Tracks { get; set; } = Enumerable.Empty<Track>();
+    private IEnumerable<TrackDTO> Tracks { get; set; } = Enumerable.Empty<TrackDTO>();
 
     protected override async Task OnInitializedAsync()
     {
-        Race ??= new();
+        Race ??= new RaceDTO() { Track = new TrackDTO() };
         Tracks = await TrackService.GetAll();
     }
 

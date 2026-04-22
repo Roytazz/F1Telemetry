@@ -25,8 +25,15 @@ public class Driver : IModelWithId, IMapper<Driver, DriverDTO>
     [NotMapped]
     public Car? Car { get; set; }
 
-    public DriverDTO MapToDTO(Driver model) => 
-        new DriverDTO(model.Id, model.Name, model.Abbriviation, model.Number, model.TireWearIndex, model.CornerIndex);
+    public DriverDTO MapToDTO(Driver model) => new DriverDTO
+    {
+        Id = model.Id,
+        Name = model.Name,
+        Abbriviation = model.Abbriviation,
+        Number = model.Number,
+        TireWearIndex = model.TireWearIndex,
+        CornerIndex = model.CornerIndex
+    };
 
     public Driver MapFromDTO(DriverDTO dto) => new Driver
     {

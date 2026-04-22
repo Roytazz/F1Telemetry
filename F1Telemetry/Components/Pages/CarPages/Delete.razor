@@ -1,6 +1,7 @@
 @page "/cars/delete"
 @inject CarService CarService
 @inject NavigationManager NavigationManager
+@rendermode InteractiveServer
 
 <PageTitle>Delete</PageTitle>
 
@@ -17,13 +18,13 @@
     else {
         <dl class="row">
             <dt class="col-sm-2">Driver</dt>
-            <dd class="col-sm-10">@_car.Driver</dd>
+            <dd class="col-sm-10">@_car.Driver.Name</dd>
         </dl>
         <dl class="row">
             <dt class="col-sm-2">Team</dt>
-            <dd class="col-sm-10">@_car.Team</dd>
+            <dd class="col-sm-10">@_car.Team.Name</dd>
         </dl>
-        <EditForm method="post" Model="_car" OnValidSubmit="DeleteCar" FormName="delete" Enhance>
+        <EditForm Model="_car" OnValidSubmit="DeleteCar">
             <button type="submit" class="btn btn-danger" disabled="@(_car is null)">Delete</button> |
             <a href="/cars">Back to List</a>
         </EditForm>
@@ -31,7 +32,7 @@
 </div>
 
 @code {
-    private Car? _car;
+    private CarDTO? _car;
 
     [SupplyParameterFromQuery]
     private int Id { get; set; }
@@ -47,7 +48,7 @@
 
     private async Task DeleteCar()
     {
-        await CarService.Delete(_car!);
+        await CarService.Delete(Id);
         NavigationManager.NavigateTo("/cars");
     }
 }

@@ -1,6 +1,7 @@
 @page "/teams/create"
 @inject TeamService TeamService
 @inject NavigationManager NavigationManager
+@rendermode InteractiveServer
 
 <PageTitle>Create</PageTitle>
 
@@ -10,7 +11,7 @@
 <hr />
 <div class="row">
     <div class="col-md-4">
-        <EditForm method="post" Model="Team" OnValidSubmit="AddTeam" FormName="create" Enhance>
+        <EditForm Model="Team" OnValidSubmit="AddTeam">
             <DataAnnotationsValidator />
             <ValidationSummary class="text-danger" role="alert"/>
             <div class="mb-3">
@@ -43,10 +44,9 @@
 </div>
 
 @code {
-    [SupplyParameterFromForm]
-    private Team Team { get; set; } = default!;
+    private TeamDTO Team { get; set; } = default!;
 
-    protected override void OnInitialized() => Team ??= new();
+    protected override void OnInitialized() => Team ??= new TeamDTO();
 
     private async Task AddTeam()
     {

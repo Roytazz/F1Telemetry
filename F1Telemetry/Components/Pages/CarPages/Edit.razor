@@ -3,6 +3,7 @@
 @inject TeamService TeamService
 @inject DriverService DriverService
 @inject NavigationManager NavigationManager
+@rendermode InteractiveServer
 
 <PageTitle>Edit</PageTitle>
 
@@ -18,31 +19,31 @@ else
 {
     <div class="row">
         <div class="col-md-4">
-            <EditForm method="post" Model="Car" OnValidSubmit="UpdateCar" FormName="edit" Enhance>
+            <EditForm Model="Car" OnValidSubmit="UpdateCar">
                 <DataAnnotationsValidator />
                 <ValidationSummary role="alert"/>
                 <input type="hidden" name="Car.Id" value="@Car.Id" />
                 <div class="mb-3">
                     <label for="teamid" class="form-label">Team:</label>
-                    <InputSelect @bind-Value="Car.TeamId" class="form-control">
+                    <InputSelect @bind-Value="Car.Team.Id" class="form-control">
                         <option value="">-- Select Team --</option>
                         @foreach (var team in Teams)
                         {
                             <option value="@team.Id">@team.Name</option>
                         }
                     </InputSelect>
-                    <ValidationMessage For="() => Car.TeamId" class="text-danger" />
+                    <ValidationMessage For="() => Car.Team.Id" class="text-danger" />
                 </div>
                 <div class="mb-3">
                     <label for="driverid" class="form-label">Driver:</label>
-                    <InputSelect @bind-Value="Car.DriverId" class="form-control">
+                    <InputSelect @bind-Value="Car.Driver.Id" class="form-control">
                         <option value="">-- Select Driver --</option>
                         @foreach (var driver in DriverDTOs)
                         {
                             <option value="@driver.Id">@driver.Name</option>
                         }
                     </InputSelect>
-                    <ValidationMessage For="() => Car.DriverId" class="text-danger" />
+                    <ValidationMessage For="() => Car.Driver.Id" class="text-danger" />
                 </div>
                 <button type="submit" class="btn btn-primary">Save</button>
             </EditForm>
@@ -59,9 +60,9 @@ else
     private int Id { get; set; }
 
     [SupplyParameterFromForm]
-    private Car? Car { get; set; }
+    private CarDTO? Car { get; set; }
     private IEnumerable<DriverDTO> DriverDTOs { get; set; } = Enumerable.Empty<DriverDTO>();
-    private IEnumerable<Team> Teams { get; set; } = Enumerable.Empty<Team>();
+    private IEnumerable<TeamDTO> Teams { get; set; } = Enumerable.Empty<TeamDTO>();
 
     protected override async Task OnInitializedAsync()
     {

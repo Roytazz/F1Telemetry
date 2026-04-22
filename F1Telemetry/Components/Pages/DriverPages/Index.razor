@@ -12,7 +12,7 @@
     <a href="drivers/create">Create New</a>
 </p>
 
-<QuickGrid Class="table" Items="_driver">
+<QuickGrid Class="table" Items="_drivers">
     <PropertyColumn Property="driver => driver.Name" />
     <PropertyColumn Property="driver => driver.Abbriviation" />
     <PropertyColumn Property="driver => driver.Number" />
@@ -27,10 +27,10 @@
 </QuickGrid>
 
 @code {
-    private IQueryable<DriverDTO> _driver = default!;
+    private IQueryable<DriverDTO> _drivers = default!;
 
     protected override async Task OnInitializedAsync()
     {
-        _driver = (await DriverService.GetAll()).AsQueryable();
+        _drivers = (await DriverService.GetAll()).AsQueryable();
     }
 }

@@ -1,6 +1,7 @@
 @page "/teams/delete"
 @inject TeamService TeamService
 @inject NavigationManager NavigationManager
+@rendermode InteractiveServer
 
 <PageTitle>Delete</PageTitle>
 
@@ -31,7 +32,7 @@
             <dt class="col-sm-2">PerformanceIndex</dt>
             <dd class="col-sm-10">@_team.PerformanceIndex</dd>
         </dl>
-        <EditForm method="post" Model="_team" OnValidSubmit="DeleteTeam" FormName="delete" Enhance>
+        <EditForm Model="_team" OnValidSubmit="DeleteTeam">
             <button type="submit" class="btn btn-danger" disabled="@(_team is null)">Delete</button> |
             <a href="/teams">Back to List</a>
         </EditForm>
@@ -39,7 +40,7 @@
 </div>
 
 @code {
-    private Team? _team;
+    private TeamDTO? _team;
 
     [SupplyParameterFromQuery]
     private int Id { get; set; }
@@ -55,7 +56,7 @@
 
     private async Task DeleteTeam()
     {
-        await TeamService.Delete(_team!);
+        await TeamService.Delete(Id);
         NavigationManager.NavigateTo("/teams");
     }
 }

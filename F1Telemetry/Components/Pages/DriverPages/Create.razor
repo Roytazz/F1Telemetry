@@ -1,5 +1,4 @@
 @page "/drivers/create"
-@using F1Telemetry.Shared.DTOs
 @inject DriverService DriverService
 @inject NavigationManager NavigationManager
 @rendermode InteractiveServer
@@ -52,7 +51,7 @@
 @code {
     private DriverDTO Driver { get; set; } = default!;
 
-    protected override void OnInitialized() => Driver ??= new();
+    protected override void OnInitialized() => Driver ??= new DriverDTO();
 
     private async Task AddDriver()
     {

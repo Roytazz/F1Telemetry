@@ -1,12 +1,10 @@
-using F1Telemetry.Database;
-using F1Telemetry.Models;
-using Microsoft.EntityFrameworkCore;
+using F1Telemetry.Shared.DTOs;
 
 namespace F1Telemetry.Services;
 
-public class TrackService : BaseCrudService<Track>
+public class TrackService : BaseAPIService<TrackDTO>
 {
-    public TrackService(IDbContextFactory<F1TelemetryContext> dbFactory) : base(dbFactory)
+    public TrackService(IHttpClientFactory factory) : base(factory, "tracks")
     {
     }
 }

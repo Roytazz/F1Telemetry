@@ -1,11 +1,8 @@
 @page "/laptimes"
 @using Microsoft.AspNetCore.Components.QuickGrid
-@using Microsoft.EntityFrameworkCore
-@using F1Telemetry.Models
-@using F1Telemetry.Database
-@implements IAsyncDisposable
-@inject IDbContextFactory<F1Telemetry.Database.F1TelemetryContext> DbFactory
+@inject LapTimeService LapTimeService
 @inject NavigationManager NavigationManager
+@rendermode InteractiveServer
 
 <PageTitle>Index</PageTitle>
 
@@ -15,13 +12,13 @@
     <a href="laptimes/create">Create New</a>
 </p>
 
-<QuickGrid Class="table" Items="context.LapTime">
+<QuickGrid Class="table" Items="_laptimes">
     <PropertyColumn Property="laptime => laptime.Driver" />
-    <PropertyColumn Property="laptime => laptime.DriverId" />
+    <PropertyColumn Property="laptime => laptime.Driver.Id" />
     <PropertyColumn Property="laptime => laptime.Sector1Time" />
     <PropertyColumn Property="laptime => laptime.Sector2Time" />
     <PropertyColumn Property="laptime => laptime.Sector3Time" />
-    <PropertyColumn Property="laptime => laptime.TotalTime" />
+    <!--<PropertyColumn Property="laptime => laptime.TotalTime" />-->
 
     <TemplateColumn Context="laptime">
         <a href="@($"laptimes/edit?id={laptime.Id}")">Edit</a> |
@@ -31,12 +28,11 @@
 </QuickGrid>
 
 @code {
-    private F1TelemetryContext context = default!;
+    private IQueryable<LapTimeDTO> _laptimes = default!;
 
-    protected override void OnInitialized()
+    protected override async Task OnInitializedAsync()
     {
-        context = DbFactory.CreateDbContext();
+        _laptimes = (await LapTimeService.GetAll()).AsQueryable();
     }
-
-    public async ValueTask DisposeAsync() => await context.DisposeAsync();
+}
 }
