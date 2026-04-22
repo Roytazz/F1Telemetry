@@ -1,10 +1,6 @@
 @page "/drivers"
 @using Microsoft.AspNetCore.Components.QuickGrid
-@using Microsoft.EntityFrameworkCore
-@using F1Telemetry.Models
-@using F1Telemetry.Database
-@implements IAsyncDisposable
-@inject IDbContextFactory<F1Telemetry.Database.F1TelemetryContext> DbFactory
+@inject DriverService DriverService
 @inject NavigationManager NavigationManager
 
 <PageTitle>Index</PageTitle>
@@ -15,15 +11,12 @@
     <a href="drivers/create">Create New</a>
 </p>
 
-<QuickGrid Class="table" Items="context.Driver">
+<QuickGrid Class="table" Items="_drivers">
     <PropertyColumn Property="driver => driver.Name" />
     <PropertyColumn Property="driver => driver.Abbriviation" />
     <PropertyColumn Property="driver => driver.Number" />
-    <PropertyColumn Property="driver => driver.Car" />
-    <PropertyColumn Property="driver => driver.CarId" />
     <PropertyColumn Property="driver => driver.TireWearIndex" />
     <PropertyColumn Property="driver => driver.CornerIndex" />
-    <PropertyColumn Property="driver => driver.Team" />
 
     <TemplateColumn Context="driver">
         <a href="@($"drivers/edit?id={driver.Id}")">Edit</a> |
@@ -33,12 +26,10 @@
 </QuickGrid>
 
 @code {
-    private F1TelemetryContext context = default!;
+    private IQueryable<Driver> _drivers = default!;
 
-    protected override void OnInitialized()
+    protected override async Task OnInitializedAsync()
     {
-        context = DbFactory.CreateDbContext();
+        _drivers = (await DriverService.GetAll()).AsQueryable();
     }
-
-    public async ValueTask DisposeAsync() => await context.DisposeAsync();
 }

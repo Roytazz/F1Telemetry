@@ -1,7 +1,6 @@
 @page "/races/create"
-@using Microsoft.EntityFrameworkCore
-@using F1Telemetry.Models
-@inject IDbContextFactory<F1Telemetry.Database.F1TelemetryContext> DbFactory
+@inject TrackService TrackService
+@inject RaceService RaceService
 @inject NavigationManager NavigationManager
 
 <PageTitle>Create</PageTitle>
@@ -49,18 +48,12 @@
     protected override async Task OnInitializedAsync()
     {
         Race ??= new();
-        using (F1Telemetry.Database.F1TelemetryContext context = DbFactory.CreateDbContext())
-        {
-            Tracks = await context.Track.ToListAsync();
-        }
+        Tracks = await TrackService.GetAll();
     }
 
-    // To protect from overposting attacks, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
     private async Task AddRace()
     {
-        using var context = DbFactory.CreateDbContext();
-        context.Race.Add(Race);
-        await context.SaveChangesAsync();
+        await RaceService.Create(Race);
         NavigationManager.NavigateTo("/races");
     }
 }

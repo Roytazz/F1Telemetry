@@ -1,10 +1,6 @@
 @page "/cars"
 @using Microsoft.AspNetCore.Components.QuickGrid
-@using Microsoft.EntityFrameworkCore
-@using F1Telemetry.Models
-@using F1Telemetry.Database
-@implements IAsyncDisposable
-@inject IDbContextFactory<F1Telemetry.Database.F1TelemetryContext> DbFactory
+@inject CarService CarService
 @inject NavigationManager NavigationManager
 
 <PageTitle>Index</PageTitle>
@@ -15,12 +11,19 @@
     <a href="cars/create">Create New</a>
 </p>
 
-<QuickGrid Class="table" Items="context.Car">
-    <PropertyColumn Property="car => car.Driver" />
-    <PropertyColumn Property="car => car.DrivedId" />
-    <PropertyColumn Property="car => car.Team" />
-    <PropertyColumn Property="car => car.TeamId" />
-    <PropertyColumn Property="car => car.LapTimes" />
+<QuickGrid Class="table" Items="_cars">
+    <TemplateColumn Title="Driver">
+        @if (context.Driver != null)
+        {
+            <span> @context.Driver.Name </span>
+        }
+    </TemplateColumn>
+    <TemplateColumn Title="Team">
+        @if (context.Team != null)
+        {
+            <span> @context.Team.Name </span>
+        }
+    </TemplateColumn>
 
     <TemplateColumn Context="car">
         <a href="@($"cars/edit?id={car.Id}")">Edit</a> |
@@ -30,12 +33,10 @@
 </QuickGrid>
 
 @code {
-    private F1TelemetryContext context = default!;
+    private IQueryable<Car> _cars = default!;
 
-    protected override void OnInitialized()
+    protected override async Task OnInitializedAsync()
     {
-        context = DbFactory.CreateDbContext();
+        _cars = (await CarService.GetAll()).AsQueryable();
     }
-
-    public async ValueTask DisposeAsync() => await context.DisposeAsync();
 }

@@ -1,11 +1,6 @@
 @page "/races"
 @using Microsoft.AspNetCore.Components.QuickGrid
-@using Microsoft.EntityFrameworkCore
-@using F1Telemetry.Models
-@using F1Telemetry.Database
-@implements IAsyncDisposable
-@inject IDbContextFactory<F1Telemetry.Database.F1TelemetryContext> DbFactory
-@inject NavigationManager NavigationManager
+@inject RaceService RaceService
 
 <PageTitle>Index</PageTitle>
 
@@ -15,12 +10,14 @@
     <a href="races/create">Create New</a>
 </p>
 
-<QuickGrid Class="table" Items="context.Race">
+<QuickGrid Class="table" Items="_races">
     <PropertyColumn Property="race => race.Date" />
-    <PropertyColumn Property="race => race.Track" />
-    <PropertyColumn Property="race => race.TrackId" />
-    <PropertyColumn Property="race => race.CarPositions" />
-    <PropertyColumn Property="race => race.Cars" />
+    <TemplateColumn Title="Track">
+        @if (context.Track != null)
+        {
+            <span> @context.Track.Name </span>
+        }
+    </TemplateColumn>
 
     <TemplateColumn Context="race">
         <a href="@($"races/edit?id={race.Id}")">Edit</a> |
@@ -30,12 +27,10 @@
 </QuickGrid>
 
 @code {
-    private F1TelemetryContext context = default!;
+    private IQueryable<Race> _races = default!;
 
-    protected override void OnInitialized()
+    protected override async Task OnInitializedAsync()
     {
-        context = DbFactory.CreateDbContext();
+        _races = (await RaceService.GetAll()).AsQueryable();
     }
-
-    public async ValueTask DisposeAsync() => await context.DisposeAsync();
 }

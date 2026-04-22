@@ -3,9 +3,11 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace F1Telemetry.Models;
 
-public class Team
+public class Team : IModelWithId
 {
     public int Id { get; set; }
+
+    public string Name { get; set; } = string.Empty;
 
     public string Color { get; set; } = string.Empty;
 
@@ -13,8 +15,11 @@ public class Team
 
     public double PerformanceIndex { get; set; }
 
-    public IEnumerable<Car> Cars { get; set; } = Enumerable.Empty<Car>();
+    public IEnumerable<Car> Cars { get; } = Enumerable.Empty<Car>();
     
     [NotMapped]
-    public IEnumerable<Driver> Drivers => Cars.Select(c => c.Driver);
+    public IEnumerable<Driver> Drivers => 
+        Cars.Select(x => x.Driver)
+            .Where(x => x != null)
+            .Cast<Driver>();
 }

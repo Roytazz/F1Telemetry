@@ -1,8 +1,5 @@
 @page "/tracks/edit"
-@using F1Telemetry.Database
-@using Microsoft.EntityFrameworkCore
-@using F1Telemetry.Models
-@inject IDbContextFactory<F1TelemetryContext> DbFactory
+@inject TrackService TrackService
 @inject NavigationManager NavigationManager
 
 <PageTitle>Edit</PageTitle>
@@ -72,44 +69,16 @@ else
 
     protected override async Task OnInitializedAsync()
     {
-        using var context = DbFactory.CreateDbContext();
-        Track ??= await context.Track.FirstOrDefaultAsync(m => m.Id == Id);
-
+        Track ??= await TrackService.GetById(Id);
         if (Track is null)
         {
             NavigationManager.NotFound();
         }
     }
 
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more information, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
     private async Task UpdateTrack()
     {
-        using var context = DbFactory.CreateDbContext();
-        context.Attach(Track!).State = EntityState.Modified;
-
-        try
-        {
-            await context.SaveChangesAsync();
-        }
-        catch (DbUpdateConcurrencyException)
-        {
-            if (!TrackExists(Track!.Id))
-            {
-                NavigationManager.NotFound();
-            }
-            else
-            {
-                throw;
-            }
-        }
-
+        await TrackService.Update(Track!);
         NavigationManager.NavigateTo("/tracks");
-    }
-
-    private bool TrackExists(int id)
-    {
-        using var context = DbFactory.CreateDbContext();
-        return context.Track.Any(e => e.Id == id);
     }
 }

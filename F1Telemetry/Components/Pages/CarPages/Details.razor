@@ -1,7 +1,5 @@
 @page "/cars/details"
-@using Microsoft.EntityFrameworkCore
-@using F1Telemetry.Models
-@inject IDbContextFactory<F1Telemetry.Database.F1TelemetryContext> DbFactory
+@inject CarService CarService
 @inject NavigationManager NavigationManager
 
 <PageTitle>Details</PageTitle>
@@ -11,42 +9,34 @@
 <div>
     <h2>Car</h2>
     <hr />
-    @if (car is null)
+    @if (_car is null)
     {
         <p><em>Loading...</em></p>
     }
     else {
         <dl class="row">
             <dt class="col-sm-2">Driver</dt>
-            <dd class="col-sm-10">@car.Driver</dd>
-            <dt class="col-sm-2">DrivedId</dt>
-            <dd class="col-sm-10">@car.DrivedId</dd>
+            <dd class="col-sm-10">@_car.Driver</dd>
             <dt class="col-sm-2">Team</dt>
-            <dd class="col-sm-10">@car.Team</dd>
-            <dt class="col-sm-2">TeamId</dt>
-            <dd class="col-sm-10">@car.TeamId</dd>
-            <dt class="col-sm-2">LapTimes</dt>
-            <dd class="col-sm-10">@car.LapTimes</dd>
+            <dd class="col-sm-10">@_car.Team</dd>
         </dl>
         <div>
-            <a href="@($"/cars/edit?id={car.Id}")">Edit</a> |
+            <a href="@($"/cars/edit?id={_car.Id}")">Edit</a> |
             <a href="@($"/cars")">Back to List</a>
         </div>
     }
 </div>
 
 @code {
-    private Car? car;
+    private Car? _car;
 
     [SupplyParameterFromQuery]
     private int Id { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
-        using var context = DbFactory.CreateDbContext();
-        car = await context.Car.FirstOrDefaultAsync(m => m.Id == Id);
-
-        if (car is null)
+        _car = await CarService.GetById(Id);
+        if (_car is null)
         {
             NavigationManager.NotFound();
         }

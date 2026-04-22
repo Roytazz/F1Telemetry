@@ -1,7 +1,6 @@
 @page "/races/edit"
-@using Microsoft.EntityFrameworkCore
-@using F1Telemetry.Models
-@inject IDbContextFactory<F1Telemetry.Database.F1TelemetryContext> DbFactory
+@inject RaceService RaceService
+@inject TrackService TrackService
 @inject NavigationManager NavigationManager
 
 <PageTitle>Edit</PageTitle>
@@ -55,49 +54,22 @@ else
     [SupplyParameterFromForm]
     private Race? Race { get; set; }
 
-    private List<Track> Tracks { get; set; } = new();
+    private IEnumerable<Track> Tracks { get; set; } = Enumerable.Empty<Track>();
 
     protected override async Task OnInitializedAsync()
     {
-        using var context = DbFactory.CreateDbContext();
-        Race ??= await context.Race.FirstOrDefaultAsync(m => m.Id == Id);
-        Tracks = await context.Track.ToListAsync();
-
+        Race ??= await RaceService.GetById(Id);
         if (Race is null)
         {
             NavigationManager.NotFound();
         }
+
+        Tracks = await TrackService.GetAll();
     }
 
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more information, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
     private async Task UpdateRace()
     {
-        using var context = DbFactory.CreateDbContext();
-        context.Attach(Race!).State = EntityState.Modified;
-
-        try
-        {
-            await context.SaveChangesAsync();
-        }
-        catch (DbUpdateConcurrencyException)
-        {
-            if (!RaceExists(Race!.Id))
-            {
-                NavigationManager.NotFound();
-            }
-            else
-            {
-                throw;
-            }
-        }
-
+        await RaceService.Update(Race!);
         NavigationManager.NavigateTo("/races");
-    }
-
-    private bool RaceExists(int id)
-    {
-        using var context = DbFactory.CreateDbContext();
-        return context.Race.Any(e => e.Id == id);
     }
 }

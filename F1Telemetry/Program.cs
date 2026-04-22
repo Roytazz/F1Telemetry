@@ -1,5 +1,6 @@
 using F1Telemetry.Components;
 using F1Telemetry.Database;
+using F1Telemetry.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,6 +15,14 @@ builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+builder.Services
+    .AddScoped<CarService>()
+    .AddScoped<DriverService>()
+    .AddScoped<LapTimeService>()
+    .AddScoped<RaceService>()
+    .AddScoped<TeamService>()
+    .AddScoped<TrackService>();
 
 var app = builder.Build();
 

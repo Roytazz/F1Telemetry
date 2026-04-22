@@ -23,7 +23,7 @@ namespace F1Telemetry.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("DrivedId")
+                    b.Property<int>("DriverId")
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("TeamId")
@@ -31,9 +31,11 @@ namespace F1Telemetry.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("DriverId");
+
                     b.HasIndex("TeamId");
 
-                    b.ToTable("Car", (string)null);
+                    b.ToTable("Car");
                 });
 
             modelBuilder.Entity("F1Telemetry.Models.Driver", b =>
@@ -45,9 +47,6 @@ namespace F1Telemetry.Migrations
                     b.Property<string>("Abbriviation")
                         .IsRequired()
                         .HasColumnType("TEXT");
-
-                    b.Property<int>("CarId")
-                        .HasColumnType("INTEGER");
 
                     b.Property<double>("CornerIndex")
                         .HasColumnType("REAL");
@@ -64,13 +63,16 @@ namespace F1Telemetry.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Driver", (string)null);
+                    b.ToTable("Driver");
                 });
 
             modelBuilder.Entity("F1Telemetry.Models.LapTime", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("CarId")
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("DriverId")
@@ -87,7 +89,11 @@ namespace F1Telemetry.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("LapTime", (string)null);
+                    b.HasIndex("CarId");
+
+                    b.HasIndex("DriverId");
+
+                    b.ToTable("LapTime");
                 });
 
             modelBuilder.Entity("F1Telemetry.Models.Race", b =>
@@ -104,7 +110,9 @@ namespace F1Telemetry.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Race", (string)null);
+                    b.HasIndex("TrackId");
+
+                    b.ToTable("Race");
                 });
 
             modelBuilder.Entity("F1Telemetry.Models.Team", b =>
@@ -121,12 +129,16 @@ namespace F1Telemetry.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.Property<double>("PerformanceIndex")
                         .HasColumnType("REAL");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Team", (string)null);
+                    b.ToTable("Team");
                 });
 
             modelBuilder.Entity("F1Telemetry.Models.Track", b =>
@@ -156,16 +168,57 @@ namespace F1Telemetry.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Track", (string)null);
+                    b.ToTable("Track");
                 });
 
             modelBuilder.Entity("F1Telemetry.Models.Car", b =>
                 {
-                    b.HasOne("F1Telemetry.Models.Team", null)
+                    b.HasOne("F1Telemetry.Models.Driver", "Driver")
+                        .WithMany()
+                        .HasForeignKey("DriverId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("F1Telemetry.Models.Team", "Team")
                         .WithMany("Cars")
                         .HasForeignKey("TeamId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Driver");
+
+                    b.Navigation("Team");
+                });
+
+            modelBuilder.Entity("F1Telemetry.Models.LapTime", b =>
+                {
+                    b.HasOne("F1Telemetry.Models.Car", null)
+                        .WithMany("LapTimes")
+                        .HasForeignKey("CarId");
+
+                    b.HasOne("F1Telemetry.Models.Driver", "Driver")
+                        .WithMany()
+                        .HasForeignKey("DriverId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Driver");
+                });
+
+            modelBuilder.Entity("F1Telemetry.Models.Race", b =>
+                {
+                    b.HasOne("F1Telemetry.Models.Track", "Track")
+                        .WithMany()
+                        .HasForeignKey("TrackId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Track");
+                });
+
+            modelBuilder.Entity("F1Telemetry.Models.Car", b =>
+                {
+                    b.Navigation("LapTimes");
                 });
 
             modelBuilder.Entity("F1Telemetry.Models.Team", b =>

@@ -1,7 +1,5 @@
 @page "/drivers/create"
-@using Microsoft.EntityFrameworkCore
-@using F1Telemetry.Models
-@inject IDbContextFactory<F1Telemetry.Database.F1TelemetryContext> DbFactory
+@inject DriverService DriverService
 @inject NavigationManager NavigationManager
 
 <PageTitle>Create</PageTitle>
@@ -29,17 +27,7 @@
                 <label for="number" class="form-label">Number:</label> 
                 <InputNumber id="number" @bind-Value="Driver.Number" class="form-control" /> 
                 <ValidationMessage For="() => Driver.Number" class="text-danger" /> 
-            </div>        
-            <!--<div class="mb-3">
-                <label for="car" class="form-label">Car:</label> 
-                <InputText id="car" @bind-Value="Driver.Car" class="form-control" /> 
-                <ValidationMessage For="() => Driver.Car" class="text-danger" /> 
-            </div>-->        
-            <div class="mb-3">
-                <label for="carid" class="form-label">CarId:</label> 
-                <InputNumber id="carid" @bind-Value="Driver.CarId" class="form-control" /> 
-                <ValidationMessage For="() => Driver.CarId" class="text-danger" /> 
-            </div>        
+            </div>         
             <div class="mb-3">
                 <label for="tirewearindex" class="form-label">TireWearIndex:</label> 
                 <InputNumber id="tirewearindex" @bind-Value="Driver.TireWearIndex" class="form-control" /> 
@@ -65,12 +53,9 @@
 
     protected override void OnInitialized() => Driver ??= new();
 
-    // To protect from overposting attacks, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
     private async Task AddDriver()
     {
-        using var context = DbFactory.CreateDbContext();
-        context.Driver.Add(Driver);
-        await context.SaveChangesAsync();
+        await DriverService.Create(Driver);
         NavigationManager.NavigateTo("/drivers");
     }
 }

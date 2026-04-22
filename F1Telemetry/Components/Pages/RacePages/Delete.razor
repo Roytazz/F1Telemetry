@@ -1,7 +1,5 @@
 @page "/races/delete"
-@using Microsoft.EntityFrameworkCore
-@using F1Telemetry.Models
-@inject IDbContextFactory<F1Telemetry.Database.F1TelemetryContext> DbFactory
+@inject RaceService RaceService
 @inject NavigationManager NavigationManager
 
 <PageTitle>Delete</PageTitle>
@@ -12,50 +10,48 @@
 <div>
     <h2>Race</h2>
     <hr />
-    @if (race is null)
+    @if (_race is null)
     {
         <p><em>Loading...</em></p>
     }
     else {
         <dl class="row">
             <dt class="col-sm-2">Date</dt>
-            <dd class="col-sm-10">@race.Date</dd>
+            <dd class="col-sm-10">@_race.Date</dd>
         </dl>
         <dl class="row">
             <dt class="col-sm-2">Track</dt>
-            <dd class="col-sm-10">@race.Track</dd>
+            <dd class="col-sm-10">@_race.Track</dd>
         </dl>
         <dl class="row">
             <dt class="col-sm-2">TrackId</dt>
-            <dd class="col-sm-10">@race.TrackId</dd>
+            <dd class="col-sm-10">@_race.TrackId</dd>
         </dl>
         <dl class="row">
             <dt class="col-sm-2">CarPositions</dt>
-            <dd class="col-sm-10">@race.CarPositions</dd>
+            <dd class="col-sm-10">@_race.CarPositions</dd>
         </dl>
         <dl class="row">
             <dt class="col-sm-2">Cars</dt>
-            <dd class="col-sm-10">@race.Cars</dd>
+            <dd class="col-sm-10">@_race.Cars</dd>
         </dl>
-        <EditForm method="post" Model="race" OnValidSubmit="DeleteRace" FormName="delete" Enhance>
-            <button type="submit" class="btn btn-danger" disabled="@(race is null)">Delete</button> |
+        <EditForm method="post" Model="_race" OnValidSubmit="DeleteRace" FormName="delete" Enhance>
+            <button type="submit" class="btn btn-danger" disabled="@(_race is null)">Delete</button> |
             <a href="/races">Back to List</a>
         </EditForm>
     }
 </div>
 
 @code {
-    private Race? race;
+    private Race? _race;
 
     [SupplyParameterFromQuery]
     private int Id { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
-        using var context = DbFactory.CreateDbContext();
-        race = await context.Race.FirstOrDefaultAsync(m => m.Id == Id);
-
-        if (race is null)
+        _race = await RaceService.GetById(Id);
+        if (_race is null)
         {
             NavigationManager.NotFound();
         }
@@ -63,9 +59,7 @@
 
     private async Task DeleteRace()
     {
-        using var context = DbFactory.CreateDbContext();
-        context.Race.Remove(race!);
-        await context.SaveChangesAsync();
+        await RaceService.Delete(_race!);
         NavigationManager.NavigateTo("/races");
     }
 }

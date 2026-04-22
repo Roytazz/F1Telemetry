@@ -1,7 +1,5 @@
 @page "/teams/edit"
-@using Microsoft.EntityFrameworkCore
-@using F1Telemetry.Models
-@inject IDbContextFactory<F1Telemetry.Database.F1TelemetryContext> DbFactory
+@inject TeamService TeamService
 @inject NavigationManager NavigationManager
 
 <PageTitle>Edit</PageTitle>
@@ -23,6 +21,11 @@ else
                 <ValidationSummary role="alert"/>
                 <input type="hidden" name="Team.Id" value="@Team.Id" />
                 <div class="mb-3">
+                    <label for="name" class="form-label">Name:</label>
+                    <InputText id="name" @bind-Value="Team.Name" class="form-control" />
+                    <ValidationMessage For="() => Team.Name" class="text-danger" />
+                </div>
+                <div class="mb-3">
                     <label for="color" class="form-label">Color:</label>
                     <InputText id="color" @bind-Value="Team.Color" class="form-control" />
                     <ValidationMessage For="() => Team.Color" class="text-danger" />
@@ -37,11 +40,6 @@ else
                     <InputNumber id="performanceindex" @bind-Value="Team.PerformanceIndex" class="form-control" />
                     <ValidationMessage For="() => Team.PerformanceIndex" class="text-danger" />
                 </div>
-                <!-- <div class="mb-3">
-                    <label for="cars" class="form-label">Cars:</label>
-                    <InputText id="cars" @bind-Value="Team.Cars" class="form-control" />
-                    <ValidationMessage For="() => Team.Cars" class="text-danger" />
-                </div> -->
                 <button type="submit" class="btn btn-primary">Save</button>
             </EditForm>
         </div>
@@ -61,44 +59,16 @@ else
 
     protected override async Task OnInitializedAsync()
     {
-        using var context = DbFactory.CreateDbContext();
-        Team ??= await context.Team.FirstOrDefaultAsync(m => m.Id == Id);
-
+        Team ??= await TeamService.GetById(Id);
         if (Team is null)
         {
             NavigationManager.NotFound();
         }
     }
 
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more information, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
     private async Task UpdateTeam()
     {
-        using var context = DbFactory.CreateDbContext();
-        context.Attach(Team!).State = EntityState.Modified;
-
-        try
-        {
-            await context.SaveChangesAsync();
-        }
-        catch (DbUpdateConcurrencyException)
-        {
-            if (!TeamExists(Team!.Id))
-            {
-                NavigationManager.NotFound();
-            }
-            else
-            {
-                throw;
-            }
-        }
-
+        await TeamService.Update(Team!);
         NavigationManager.NavigateTo("/teams");
-    }
-
-    private bool TeamExists(int id)
-    {
-        using var context = DbFactory.CreateDbContext();
-        return context.Team.Any(e => e.Id == id);
     }
 }

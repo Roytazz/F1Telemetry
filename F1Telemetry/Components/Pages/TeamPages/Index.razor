@@ -1,10 +1,6 @@
 @page "/teams"
 @using Microsoft.AspNetCore.Components.QuickGrid
-@using Microsoft.EntityFrameworkCore
-@using F1Telemetry.Models
-@using F1Telemetry.Database
-@implements IAsyncDisposable
-@inject IDbContextFactory<F1Telemetry.Database.F1TelemetryContext> DbFactory
+@inject TeamService TeamService
 @inject NavigationManager NavigationManager
 
 <PageTitle>Index</PageTitle>
@@ -15,12 +11,11 @@
     <a href="teams/create">Create New</a>
 </p>
 
-<QuickGrid Class="table" Items="context.Team">
+<QuickGrid Class="table" Items="_teams">
+    <PropertyColumn Property="team => team.Name" />
     <PropertyColumn Property="team => team.Color" />
     <PropertyColumn Property="team => team.Icon" />
     <PropertyColumn Property="team => team.PerformanceIndex" />
-    <PropertyColumn Property="team => team.Cars" />
-    <PropertyColumn Property="team => team.Drivers" />
 
     <TemplateColumn Context="team">
         <a href="@($"teams/edit?id={team.Id}")">Edit</a> |
@@ -30,12 +25,10 @@
 </QuickGrid>
 
 @code {
-    private F1TelemetryContext context = default!;
+    private IQueryable<Team> _teams = default!;
 
-    protected override void OnInitialized()
+    protected override async Task OnInitializedAsync()
     {
-        context = DbFactory.CreateDbContext();
+        _teams = (await TeamService.GetAll()).AsQueryable();
     }
-
-    public async ValueTask DisposeAsync() => await context.DisposeAsync();
 }

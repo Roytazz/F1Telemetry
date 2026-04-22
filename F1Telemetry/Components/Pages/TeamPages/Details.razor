@@ -1,7 +1,5 @@
 @page "/teams/details"
-@using Microsoft.EntityFrameworkCore
-@using F1Telemetry.Models
-@inject IDbContextFactory<F1Telemetry.Database.F1TelemetryContext> DbFactory
+@inject TeamService TeamService
 @inject NavigationManager NavigationManager
 
 <PageTitle>Details</PageTitle>
@@ -11,42 +9,42 @@
 <div>
     <h2>Team</h2>
     <hr />
-    @if (team is null)
+    @if (_team is null)
     {
         <p><em>Loading...</em></p>
     }
     else {
         <dl class="row">
+            <dt class="col-sm-2">Name</dt>
+            <dd class="col-sm-10">@_team.Name</dd>
             <dt class="col-sm-2">Color</dt>
-            <dd class="col-sm-10">@team.Color</dd>
+            <dd class="col-sm-10">@_team.Color</dd>
             <dt class="col-sm-2">Icon</dt>
-            <dd class="col-sm-10">@team.Icon</dd>
+            <dd class="col-sm-10">@_team.Icon</dd>
             <dt class="col-sm-2">PerformanceIndex</dt>
-            <dd class="col-sm-10">@team.PerformanceIndex</dd>
+            <dd class="col-sm-10">@_team.PerformanceIndex</dd>
             <dt class="col-sm-2">Cars</dt>
-            <dd class="col-sm-10">@team.Cars</dd>
+            <dd class="col-sm-10">@_team.Cars</dd>
             <dt class="col-sm-2">Drivers</dt>
-            <dd class="col-sm-10">@team.Drivers</dd>
+            <dd class="col-sm-10">@_team.Drivers</dd>
         </dl>
         <div>
-            <a href="@($"/teams/edit?id={team.Id}")">Edit</a> |
+            <a href="@($"/teams/edit?id={_team.Id}")">Edit</a> |
             <a href="@($"/teams")">Back to List</a>
         </div>
     }
 </div>
 
 @code {
-    private Team? team;
+    private Team? _team;
 
     [SupplyParameterFromQuery]
     private int Id { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
-        using var context = DbFactory.CreateDbContext();
-        team = await context.Team.FirstOrDefaultAsync(m => m.Id == Id);
-
-        if (team is null)
+        _team = await TeamService.GetById(Id);
+        if (_team is null)
         {
             NavigationManager.NotFound();
         }

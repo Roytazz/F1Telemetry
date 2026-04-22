@@ -2,11 +2,11 @@
 @using F1Telemetry.Components.Shared
 @using F1Telemetry.Models
 @using F1Telemetry.Services
-@inject ICarService CarService
+@inject CarService CarService
 @rendermode InteractiveServer
 @implements IDisposable
 
-<h3>TrackLayouts</h3>
+<h3>TrackLayout</h3>
 <div class="d-flex flex-column flex-lg-row gap-4">
     <div>
         <CircularTrack CarPositions="@_carPositions" />
@@ -27,21 +27,21 @@
 </div>
 
 @code {
-    private IEnumerable<CarPosition> _carPositions = Enumerable.Empty<CarPosition>();
-    /*private List<CarPosition> _carPositions = new()
+    //private IEnumerable<CarPosition> _carPositions = Enumerable.Empty<CarPosition>();
+    private List<CarPosition> _carPositions = new()
     {
-        new("car-1", 0, "#ff4d4d", "Car 1", "🏎"),
-        new("car-2", 25, "#4da6ff", "Car 2", "🚗"),
-        new("car-3", 50, "#f0c000", "Car 3", "🚙"),
-        new("car-4", 75, "#8cff66", "Car 4", "🏁"),
-        new("car-5", 92, "#d56cff", "Car 5", "🚘")
-    };*/
+        new(1, "HAM", 0, "#ff4d4d", "🏎"),
+        new(2, "ALO", 25, "#4da6ff", "🚗"),
+        new(3, "SAI", 50, "#f0c000", "🚙"),
+        new(4, "LEC", 75, "#8cff66", "🏁"),
+        new(5,"STR", 92, "#d56cff", "🚘")
+    };
 
     private CancellationTokenSource? _autoAdvanceCts;
 
     protected override async Task OnInitializedAsync()
     {
-        _carPositions = await CarService.GetCarPositions();
+        //_carPositions = await CarService.GetCarPositions();
         _autoAdvanceCts = new CancellationTokenSource();
         _ = RunAutoAdvance(_autoAdvanceCts.Token);
     }

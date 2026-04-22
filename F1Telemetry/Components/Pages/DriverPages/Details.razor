@@ -1,7 +1,5 @@
 @page "/drivers/details"
-@using Microsoft.EntityFrameworkCore
-@using F1Telemetry.Models
-@inject IDbContextFactory<F1Telemetry.Database.F1TelemetryContext> DbFactory
+@inject DriverService DriverService
 @inject NavigationManager NavigationManager
 
 <PageTitle>Details</PageTitle>
@@ -11,48 +9,42 @@
 <div>
     <h2>Driver</h2>
     <hr />
-    @if (driver is null)
+    @if (_driver is null)
     {
         <p><em>Loading...</em></p>
     }
     else {
         <dl class="row">
             <dt class="col-sm-2">Name</dt>
-            <dd class="col-sm-10">@driver.Name</dd>
+            <dd class="col-sm-10">@_driver.Name</dd>
             <dt class="col-sm-2">Abbriviation</dt>
-            <dd class="col-sm-10">@driver.Abbriviation</dd>
+            <dd class="col-sm-10">@_driver.Abbriviation</dd>
             <dt class="col-sm-2">Number</dt>
-            <dd class="col-sm-10">@driver.Number</dd>
-            <dt class="col-sm-2">Car</dt>
-            <dd class="col-sm-10">@driver.Car</dd>
-            <dt class="col-sm-2">CarId</dt>
-            <dd class="col-sm-10">@driver.CarId</dd>
+            <dd class="col-sm-10">@_driver.Number</dd>
             <dt class="col-sm-2">TireWearIndex</dt>
-            <dd class="col-sm-10">@driver.TireWearIndex</dd>
+            <dd class="col-sm-10">@_driver.TireWearIndex</dd>
             <dt class="col-sm-2">CornerIndex</dt>
-            <dd class="col-sm-10">@driver.CornerIndex</dd>
+            <dd class="col-sm-10">@_driver.CornerIndex</dd>
             <dt class="col-sm-2">Team</dt>
-            <dd class="col-sm-10">@driver.Team</dd>
+            <dd class="col-sm-10">@_driver.Team</dd>
         </dl>
         <div>
-            <a href="@($"/drivers/edit?id={driver.Id}")">Edit</a> |
+            <a href="@($"/drivers/edit?id={_driver.Id}")">Edit</a> |
             <a href="@($"/drivers")">Back to List</a>
         </div>
     }
 </div>
 
 @code {
-    private Driver? driver;
+    private Driver? _driver;
 
     [SupplyParameterFromQuery]
     private int Id { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
-        using var context = DbFactory.CreateDbContext();
-        driver = await context.Driver.FirstOrDefaultAsync(m => m.Id == Id);
-
-        if (driver is null)
+        _driver = await DriverService.GetById(Id);
+        if (_driver is null)
         {
             NavigationManager.NotFound();
         }

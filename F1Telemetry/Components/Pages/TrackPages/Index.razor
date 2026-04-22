@@ -1,11 +1,6 @@
 @page "/tracks"
-@using F1Telemetry.Database
 @using Microsoft.AspNetCore.Components.QuickGrid
-@using Microsoft.EntityFrameworkCore
-@using F1Telemetry.Models
-@implements IAsyncDisposable
-@inject IDbContextFactory<F1TelemetryContext> DbFactory
-@inject NavigationManager NavigationManager
+@inject TrackService TrackService
 
 <PageTitle>Index</PageTitle>
 
@@ -15,7 +10,7 @@
     <a href="tracks/create">Create New</a>
 </p>
 
-<QuickGrid Class="table" Items="context.Track">
+<QuickGrid Class="table" Items="_tracks">
     <PropertyColumn Property="track => track.Name" />
     <PropertyColumn Property="track => track.Distance" />
     <PropertyColumn Property="track => track.PitStopTime" />
@@ -31,12 +26,10 @@
 </QuickGrid>
 
 @code {
-    private F1TelemetryContext context = default!;
+    private IQueryable<Track> _tracks = default!;
 
-    protected override void OnInitialized()
+    protected override async Task OnInitializedAsync()
     {
-        context = DbFactory.CreateDbContext();
+        _tracks = (await TrackService.GetAll()).AsQueryable();
     }
-
-    public async ValueTask DisposeAsync() => await context.DisposeAsync();
 }

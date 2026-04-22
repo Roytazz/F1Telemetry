@@ -1,8 +1,5 @@
 @page "/tracks/create"
-@using F1Telemetry.Database
-@using Microsoft.EntityFrameworkCore
-@using F1Telemetry.Models
-@inject IDbContextFactory<F1TelemetryContext> DbFactory
+@inject TrackService TrackService
 @inject NavigationManager NavigationManager
 
 <PageTitle>Create</PageTitle>
@@ -60,13 +57,10 @@
     private Track Track { get; set; } = default!;
 
     protected override void OnInitialized() => Track ??= new();
-
-    // To protect from overposting attacks, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
-    private async Task AddTrack()
+    
+    private async Task AddTrack() 
     {
-        using var context = DbFactory.CreateDbContext();
-        context.Track.Add(Track);
-        await context.SaveChangesAsync();
+        await TrackService.Create(Track);
         NavigationManager.NavigateTo("/tracks");
     }
 }

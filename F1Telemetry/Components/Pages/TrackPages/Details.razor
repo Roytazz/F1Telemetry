@@ -1,8 +1,5 @@
 @page "/tracks/details"
-@using F1Telemetry.Database
-@using Microsoft.EntityFrameworkCore
-@using F1Telemetry.Models
-@inject IDbContextFactory<F1TelemetryContext> DbFactory
+@inject TrackService TrackService
 @inject NavigationManager NavigationManager
 
 <PageTitle>Details</PageTitle>
@@ -12,44 +9,42 @@
 <div>
     <h2>Track</h2>
     <hr />
-    @if (track is null)
+    @if (_track is null)
     {
         <p><em>Loading...</em></p>
     }
     else {
         <dl class="row">
             <dt class="col-sm-2">Name</dt>
-            <dd class="col-sm-10">@track.Name</dd>
+            <dd class="col-sm-10">@_track.Name</dd>
             <dt class="col-sm-2">Distance</dt>
-            <dd class="col-sm-10">@track.Distance</dd>
+            <dd class="col-sm-10">@_track.Distance</dd>
             <dt class="col-sm-2">PitStopTime</dt>
-            <dd class="col-sm-10">@track.PitStopTime</dd>
+            <dd class="col-sm-10">@_track.PitStopTime</dd>
             <dt class="col-sm-2">TireWearIndex</dt>
-            <dd class="col-sm-10">@track.TireWearIndex</dd>
+            <dd class="col-sm-10">@_track.TireWearIndex</dd>
             <dt class="col-sm-2">TopSpeedIndex</dt>
-            <dd class="col-sm-10">@track.TopSpeedIndex</dd>
+            <dd class="col-sm-10">@_track.TopSpeedIndex</dd>
             <dt class="col-sm-2">CornerIndex</dt>
-            <dd class="col-sm-10">@track.CornerIndex</dd>
+            <dd class="col-sm-10">@_track.CornerIndex</dd>
         </dl>
         <div>
-            <a href="@($"/tracks/edit?id={track.Id}")">Edit</a> |
+            <a href="@($"/tracks/edit?id={_track.Id}")">Edit</a> |
             <a href="@($"/tracks")">Back to List</a>
         </div>
     }
 </div>
 
 @code {
-    private Track? track;
+    private Track? _track;
 
     [SupplyParameterFromQuery]
     private int Id { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
-        using var context = DbFactory.CreateDbContext();
-        track = await context.Track.FirstOrDefaultAsync(m => m.Id == Id);
-
-        if (track is null)
+        _track = await TrackService.GetById(Id);
+        if (_track is null)
         {
             NavigationManager.NotFound();
         }

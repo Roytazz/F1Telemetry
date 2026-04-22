@@ -1,15 +1,16 @@
 using System;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace F1Telemetry.Models;
 
-public class LapTime
+public class LapTime : IModelWithId
 {
     public int Id { get; set; }
 
-    [NotMapped]
-    public Driver? Driver { get; set; }
+    [Required]
     public int DriverId { get; set; }
+    public Driver? Driver { get; set; }
 
     public double Sector1Time { get; set; }
     public double Sector2Time { get; set; }

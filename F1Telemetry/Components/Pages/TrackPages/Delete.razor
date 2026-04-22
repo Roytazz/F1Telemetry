@@ -1,8 +1,5 @@
 @page "/tracks/delete"
-@using F1Telemetry.Database
-@using Microsoft.EntityFrameworkCore
-@using F1Telemetry.Models
-@inject IDbContextFactory<F1TelemetryContext> DbFactory
+@inject TrackService TrackService
 @inject NavigationManager NavigationManager
 
 <PageTitle>Delete</PageTitle>
@@ -13,54 +10,52 @@
 <div>
     <h2>Track</h2>
     <hr />
-    @if (track is null)
+    @if (_track is null)
     {
         <p><em>Loading...</em></p>
     }
     else {
         <dl class="row">
             <dt class="col-sm-2">Name</dt>
-            <dd class="col-sm-10">@track.Name</dd>
+            <dd class="col-sm-10">@_track.Name</dd>
         </dl>
         <dl class="row">
             <dt class="col-sm-2">Distance</dt>
-            <dd class="col-sm-10">@track.Distance</dd>
+            <dd class="col-sm-10">@_track.Distance</dd>
         </dl>
         <dl class="row">
             <dt class="col-sm-2">PitStopTime</dt>
-            <dd class="col-sm-10">@track.PitStopTime</dd>
+            <dd class="col-sm-10">@_track.PitStopTime</dd>
         </dl>
         <dl class="row">
             <dt class="col-sm-2">TireWearIndex</dt>
-            <dd class="col-sm-10">@track.TireWearIndex</dd>
+            <dd class="col-sm-10">@_track.TireWearIndex</dd>
         </dl>
         <dl class="row">
             <dt class="col-sm-2">TopSpeedIndex</dt>
-            <dd class="col-sm-10">@track.TopSpeedIndex</dd>
+            <dd class="col-sm-10">@_track.TopSpeedIndex</dd>
         </dl>
         <dl class="row">
             <dt class="col-sm-2">CornerIndex</dt>
-            <dd class="col-sm-10">@track.CornerIndex</dd>
+            <dd class="col-sm-10">@_track.CornerIndex</dd>
         </dl>
-        <EditForm method="post" Model="track" OnValidSubmit="DeleteTrack" FormName="delete" Enhance>
-            <button type="submit" class="btn btn-danger" disabled="@(track is null)">Delete</button> |
+        <EditForm method="post" Model="_track" OnValidSubmit="DeleteTrack" FormName="delete" Enhance>
+            <button type="submit" class="btn btn-danger" disabled="@(_track is null)">Delete</button> |
             <a href="/tracks">Back to List</a>
         </EditForm>
     }
 </div>
 
 @code {
-    private Track? track;
+    private Track? _track;
 
     [SupplyParameterFromQuery]
     private int Id { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
-        using var context = DbFactory.CreateDbContext();
-        track = await context.Track.FirstOrDefaultAsync(m => m.Id == Id);
-
-        if (track is null)
+        _track = await TrackService.GetById(Id);
+        if (_track is null)
         {
             NavigationManager.NotFound();
         }
@@ -68,9 +63,7 @@
 
     private async Task DeleteTrack()
     {
-        using var context = DbFactory.CreateDbContext();
-        context.Track.Remove(track!);
-        await context.SaveChangesAsync();
+        await TrackService.Delete(_track!);
         NavigationManager.NavigateTo("/tracks");
     }
 }

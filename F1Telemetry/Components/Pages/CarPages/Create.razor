@@ -1,7 +1,7 @@
 @page "/cars/create"
-@using Microsoft.EntityFrameworkCore
-@using F1Telemetry.Models
-@inject IDbContextFactory<F1Telemetry.Database.F1TelemetryContext> DbFactory
+@inject CarService CarService
+@inject TeamService TeamService
+@inject DriverService DriverService
 @inject NavigationManager NavigationManager
 
 <PageTitle>Create</PageTitle>
@@ -15,26 +15,28 @@
         <EditForm method="post" Model="Car" OnValidSubmit="AddCar" FormName="create" Enhance>
             <DataAnnotationsValidator />
             <ValidationSummary class="text-danger" role="alert"/>
-            <!--<div class="mb-3">
-                <label for="driver" class="form-label">Driver:</label> 
-                <InputText id="driver" @bind-Value="Car.Driver" class="form-control" /> 
-                <ValidationMessage For="() => Car.Driver" class="text-danger" /> 
-            </div>        -->
             <div class="mb-3">
-                <label for="drivedid" class="form-label">DrivedId:</label> 
-                <InputNumber id="drivedid" @bind-Value="Car.DrivedId" class="form-control" /> 
-                <ValidationMessage For="() => Car.DrivedId" class="text-danger" /> 
-            </div>        
-            <!--<div class="mb-3">
-                <label for="team" class="form-label">Team:</label> 
-                <InputText id="team" @bind-Value="Car.Team" class="form-control" /> 
-                <ValidationMessage For="() => Car.Team" class="text-danger" /> 
-            </div>   -->     
+                <label for="driverid" class="form-label">Driver:</label> 
+                <InputSelect @bind-Value="Car.DriverId" class="form-control">
+                    <option value="">-- Select Driver --</option>
+                    @foreach (var driver in Drivers)
+                    {
+                        <option value="@driver.Id">@driver.Name</option>
+                    }
+                </InputSelect>
+                <ValidationMessage For="() => Car.DriverId" class="text-danger" /> 
+            </div>                    
             <div class="mb-3">
-                <label for="teamid" class="form-label">TeamId:</label> 
-                <InputNumber id="teamid" @bind-Value="Car.TeamId" class="form-control" /> 
+                <label for="teamid" class="form-label">Team:</label> 
+                <InputSelect @bind-Value="Car.TeamId" class="form-control">
+                    <option value="">-- Select Team --</option>
+                    @foreach (var team in Teams)
+                    {
+                        <option value="@team.Id">@team.Name</option>
+                    }
+                </InputSelect>
                 <ValidationMessage For="() => Car.TeamId" class="text-danger" /> 
-            </div>        
+            </div>     
             <!--<div class="mb-3">
                 <label for="laptimes" class="form-label">LapTimes:</label> 
                 <InputText id="laptimes" @bind-Value="Car.LapTimes" class="form-control" /> 
@@ -53,14 +55,19 @@
     [SupplyParameterFromForm]
     private Car Car { get; set; } = default!;
 
-    protected override void OnInitialized() => Car ??= new();
+    private IEnumerable<Team> Teams { get; set; } = Enumerable.Empty<Team>();
+    private IEnumerable<Driver> Drivers { get; set; } = Enumerable.Empty<Driver>();
 
-    // To protect from overposting attacks, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    protected override async Task OnInitializedAsync() 
+    {
+        Car ??= new();
+        Teams = await TeamService.GetAll();
+        Drivers = await DriverService.GetAll();
+    }
+
     private async Task AddCar()
     {
-        using var context = DbFactory.CreateDbContext();
-        context.Car.Add(Car);
-        await context.SaveChangesAsync();
+        await CarService.Create(Car);
         NavigationManager.NavigateTo("/cars");
     }
 }

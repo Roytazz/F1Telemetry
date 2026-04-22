@@ -1,21 +1,22 @@
 using System;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace F1Telemetry.Models;
 
-public class Race
+public class Race : IModelWithId
 {
     public int Id { get; set; }
 
     public DateTime Date { get; set; }
 
-    [NotMapped]
-    public Track? Track { get; set; }
+    [Required]
     public int TrackId { get; set; }
+    public Track? Track { get; set; }
 
     [NotMapped]
-    public IEnumerable<CarPosition> CarPositions { get; set; } = Enumerable.Empty<CarPosition>();
+    public IEnumerable<Car> Cars => CarPositions.Select(x => x.Car);
 
     [NotMapped]
-    public IEnumerable<Car> Cars => CarPositions.Select(cp => cp.Car);
+    public IEnumerable<CarPosition> CarPositions { get; set; } = Enumerable.Empty<CarPosition>(); //Should be on Car?
 }

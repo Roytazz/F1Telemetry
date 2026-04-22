@@ -14,11 +14,14 @@ public class CarPosition
     
     public bool JustWrapped { get; set; } //Temp
 
-    public CarPosition(Car car, double position, string icon, bool justWrapped)
+    public CarPosition(int id, string name, double position, string color, string icon)
     {
-        Car = car;
+        Car = new Car {
+            Id = id, 
+            Driver = new Driver { Name = id.ToString(), Abbriviation = id.ToString() },
+            Team = new Team { Color = color }
+        };
         Position = position;
         Icon = icon;
-        JustWrapped = justWrapped;
     }
 }

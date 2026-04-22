@@ -9,7 +9,7 @@
     {
         <div class="car-marker" style="@GetCarMarkerStyle(carPosition.Position)" title="@carPosition.Car.Driver.Name">
             <div class="car-icon @(carPosition.JustWrapped ? "no-transition" : "")" style="@GetCarIconStyle(carPosition.Position, carPosition.Car.Team.Color)">
-                <!--@GetCarIconContent(car)-->
+                @GetCarIconContent(carPosition)
             </div>
         </div>
     }

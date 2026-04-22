@@ -1,7 +1,5 @@
 @page "/cars/delete"
-@using Microsoft.EntityFrameworkCore
-@using F1Telemetry.Models
-@inject IDbContextFactory<F1Telemetry.Database.F1TelemetryContext> DbFactory
+@inject CarService CarService
 @inject NavigationManager NavigationManager
 
 <PageTitle>Delete</PageTitle>
@@ -12,50 +10,36 @@
 <div>
     <h2>Car</h2>
     <hr />
-    @if (car is null)
+    @if (_car is null)
     {
         <p><em>Loading...</em></p>
     }
     else {
         <dl class="row">
             <dt class="col-sm-2">Driver</dt>
-            <dd class="col-sm-10">@car.Driver</dd>
-        </dl>
-        <dl class="row">
-            <dt class="col-sm-2">DrivedId</dt>
-            <dd class="col-sm-10">@car.DrivedId</dd>
+            <dd class="col-sm-10">@_car.Driver</dd>
         </dl>
         <dl class="row">
             <dt class="col-sm-2">Team</dt>
-            <dd class="col-sm-10">@car.Team</dd>
+            <dd class="col-sm-10">@_car.Team</dd>
         </dl>
-        <dl class="row">
-            <dt class="col-sm-2">TeamId</dt>
-            <dd class="col-sm-10">@car.TeamId</dd>
-        </dl>
-        <dl class="row">
-            <dt class="col-sm-2">LapTimes</dt>
-            <dd class="col-sm-10">@car.LapTimes</dd>
-        </dl>
-        <EditForm method="post" Model="car" OnValidSubmit="DeleteCar" FormName="delete" Enhance>
-            <button type="submit" class="btn btn-danger" disabled="@(car is null)">Delete</button> |
+        <EditForm method="post" Model="_car" OnValidSubmit="DeleteCar" FormName="delete" Enhance>
+            <button type="submit" class="btn btn-danger" disabled="@(_car is null)">Delete</button> |
             <a href="/cars">Back to List</a>
         </EditForm>
     }
 </div>
 
 @code {
-    private Car? car;
+    private Car? _car;
 
     [SupplyParameterFromQuery]
     private int Id { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
-        using var context = DbFactory.CreateDbContext();
-        car = await context.Car.FirstOrDefaultAsync(m => m.Id == Id);
-
-        if (car is null)
+        _car = await CarService.GetById(Id);
+        if (_car is null)
         {
             NavigationManager.NotFound();
         }
@@ -63,9 +47,7 @@
 
     private async Task DeleteCar()
     {
-        using var context = DbFactory.CreateDbContext();
-        context.Car.Remove(car!);
-        await context.SaveChangesAsync();
+        await CarService.Delete(_car!);
         NavigationManager.NavigateTo("/cars");
     }
 }

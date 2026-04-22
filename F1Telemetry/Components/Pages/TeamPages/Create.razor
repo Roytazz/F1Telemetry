@@ -1,7 +1,5 @@
 @page "/teams/create"
-@using Microsoft.EntityFrameworkCore
-@using F1Telemetry.Models
-@inject IDbContextFactory<F1Telemetry.Database.F1TelemetryContext> DbFactory
+@inject TeamService TeamService
 @inject NavigationManager NavigationManager
 
 <PageTitle>Create</PageTitle>
@@ -16,6 +14,11 @@
             <DataAnnotationsValidator />
             <ValidationSummary class="text-danger" role="alert"/>
             <div class="mb-3">
+                <label for="name" class="form-label">Name:</label> 
+                <InputText id="name" @bind-Value="Team.Name" class="form-control" /> 
+                <ValidationMessage For="() => Team.Name" class="text-danger" /> 
+            </div> 
+            <div class="mb-3">
                 <label for="color" class="form-label">Color:</label> 
                 <InputText id="color" @bind-Value="Team.Color" class="form-control" /> 
                 <ValidationMessage For="() => Team.Color" class="text-danger" /> 
@@ -29,12 +32,7 @@
                 <label for="performanceindex" class="form-label">PerformanceIndex:</label> 
                 <InputNumber id="performanceindex" @bind-Value="Team.PerformanceIndex" class="form-control" /> 
                 <ValidationMessage For="() => Team.PerformanceIndex" class="text-danger" /> 
-            </div>        
-            <!-- <div class="mb-3">
-                <label for="cars" class="form-label">Cars:</label> 
-                <InputText id="cars" @bind-Value="Team.Cars" class="form-control" /> 
-                <ValidationMessage For="() => Team.Cars" class="text-danger" /> 
-            </div>       -->
+            </div>    
             <button type="submit" class="btn btn-primary">Create</button>
         </EditForm>
     </div>
@@ -50,12 +48,9 @@
 
     protected override void OnInitialized() => Team ??= new();
 
-    // To protect from overposting attacks, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
     private async Task AddTeam()
     {
-        using var context = DbFactory.CreateDbContext();
-        context.Team.Add(Team);
-        await context.SaveChangesAsync();
+        await TeamService.Create(Team);
         NavigationManager.NavigateTo("/teams");
     }
 }

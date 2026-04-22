@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace F1Telemetry.Models;
 
-public class Track
+public class Track : IModelWithId
 {
     public int Id { get; set; }
 
