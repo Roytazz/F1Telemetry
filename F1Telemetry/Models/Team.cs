@@ -15,11 +15,6 @@ public class Team : IModelWithId
 
     public double PerformanceIndex { get; set; }
 
-    public IEnumerable<Car> Cars { get; } = Enumerable.Empty<Car>();
-    
     [NotMapped]
-    public IEnumerable<Driver> Drivers => 
-        Cars.Select(x => x.Driver)
-            .Where(x => x != null)
-            .Cast<Driver>();
+    public IEnumerable<Car> Cars { get; } = Enumerable.Empty<Car>();
 }

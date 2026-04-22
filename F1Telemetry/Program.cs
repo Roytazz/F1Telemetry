@@ -24,6 +24,10 @@ builder.Services
     .AddScoped<TeamService>()
     .AddScoped<TrackService>();
 
+// Typed HttpClient for calling the new Web API (adjust base address as needed)
+builder.Services.AddHttpClient<ExampleApiService>(client => client.BaseAddress = new Uri("https://localhost:5001/"));
+builder.Services.AddHttpClient<DriverService>(client => client.BaseAddress = new Uri("https://localhost:5001/"));
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

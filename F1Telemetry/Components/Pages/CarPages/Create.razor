@@ -19,7 +19,7 @@
                 <label for="driverid" class="form-label">Driver:</label> 
                 <InputSelect @bind-Value="Car.DriverId" class="form-control">
                     <option value="">-- Select Driver --</option>
-                    @foreach (var driver in Drivers)
+                    @foreach (DriverDTO driver in DriverDTOs)
                     {
                         <option value="@driver.Id">@driver.Name</option>
                     }
@@ -56,13 +56,13 @@
     private Car Car { get; set; } = default!;
 
     private IEnumerable<Team> Teams { get; set; } = Enumerable.Empty<Team>();
-    private IEnumerable<Driver> Drivers { get; set; } = Enumerable.Empty<Driver>();
+    private IEnumerable<DriverDTO> DriverDTOs { get; set; } = Enumerable.Empty<DriverDTO>();
 
     protected override async Task OnInitializedAsync() 
     {
         Car ??= new();
         Teams = await TeamService.GetAll();
-        Drivers = await DriverService.GetAll();
+        DriverDTOs = await DriverService.GetAll();
     }
 
     private async Task AddCar()

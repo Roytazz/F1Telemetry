@@ -1,5 +1,6 @@
 using System;
 using System.ComponentModel.DataAnnotations.Schema;
+using F1Telemetry.Shared.DTOs;
 
 namespace F1Telemetry.Models;
 
@@ -18,7 +19,7 @@ public class CarPosition
     {
         Car = new Car {
             Id = id, 
-            Driver = new Driver { Name = id.ToString(), Abbriviation = id.ToString() },
+            Driver = new DriverDTO { Name = id.ToString(), Abbriviation = id.ToString() },
             Team = new Team { Color = color }
         };
         Position = position;

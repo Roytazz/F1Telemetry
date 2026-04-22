@@ -1,4 +1,5 @@
 @page "/drivers"
+@using F1Telemetry.Shared.DTOs
 @using Microsoft.AspNetCore.Components.QuickGrid
 @inject DriverService DriverService
 @inject NavigationManager NavigationManager
@@ -11,7 +12,7 @@
     <a href="drivers/create">Create New</a>
 </p>
 
-<QuickGrid Class="table" Items="_drivers">
+<QuickGrid Class="table" Items="_driver">
     <PropertyColumn Property="driver => driver.Name" />
     <PropertyColumn Property="driver => driver.Abbriviation" />
     <PropertyColumn Property="driver => driver.Number" />
@@ -26,10 +27,10 @@
 </QuickGrid>
 
 @code {
-    private IQueryable<Driver> _drivers = default!;
+    private IQueryable<DriverDTO> _driver = default!;
 
     protected override async Task OnInitializedAsync()
     {
-        _drivers = (await DriverService.GetAll()).AsQueryable();
+        _driver = (await DriverService.GetAll()).AsQueryable();
     }
 }

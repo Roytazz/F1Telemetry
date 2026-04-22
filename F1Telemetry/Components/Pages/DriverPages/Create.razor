@@ -1,6 +1,8 @@
 @page "/drivers/create"
+@using F1Telemetry.Shared.DTOs
 @inject DriverService DriverService
 @inject NavigationManager NavigationManager
+@rendermode InteractiveServer
 
 <PageTitle>Create</PageTitle>
 
@@ -10,7 +12,7 @@
 <hr />
 <div class="row">
     <div class="col-md-4">
-        <EditForm method="post" Model="Driver" OnValidSubmit="AddDriver" FormName="create" Enhance>
+        <EditForm Model="Driver" OnValidSubmit="AddDriver">
             <DataAnnotationsValidator />
             <ValidationSummary class="text-danger" role="alert"/>
             <div class="mb-3">
@@ -48,8 +50,7 @@
 </div>
 
 @code {
-    [SupplyParameterFromForm]
-    private Driver Driver { get; set; } = default!;
+    private DriverDTO Driver { get; set; } = default!;
 
     protected override void OnInitialized() => Driver ??= new();
 

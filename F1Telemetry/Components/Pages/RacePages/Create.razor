@@ -16,7 +16,7 @@
             <ValidationSummary class="text-danger" role="alert"/>
             <div class="mb-3">
                 <label for="date" class="form-label">Date:</label> 
-                <InputDate id="date" @bind-Value="Race.Date" class="form-control" /> 
+                <InputDate id="date" @bind-Value="Race.Date" class="form-control" Type="InputDateType.DateTimeLocal" /> 
                 <ValidationMessage For="() => Race.Date" class="text-danger" /> 
             </div>        
             <div class="mb-3">

@@ -20,4 +20,15 @@ public class CarService : BaseCrudService<Car>
                 .ToListAsync();
         });
     }
+
+    public override async Task<Car?> GetById(int id)
+    {
+        return await ExecuteAsync(async (context) =>
+        {
+            return await context.Set<Car>()
+                .Include(r => r.Driver)
+                .Include(r => r.Team)
+                .FirstOrDefaultAsync(r => r.Id == id);
+        });
+    }
 }

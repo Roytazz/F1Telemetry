@@ -1,0 +1,32 @@
+@page "/example-api"
+@using F1Telemetry.Models
+@inject F1Telemetry.Services.ExampleApiService ExampleApiService
+
+<h3>Example API</h3>
+
+@if (drivers is null)
+{
+    <p><em>Loading...</em></p>
+}
+else if (!drivers.Any())
+{
+    <p>No drivers found.</p>
+}
+else
+{
+    <ul>
+        @foreach (var d in drivers)
+        {
+            <li>@d.Name (@d.Id)</li>
+        }
+    </ul>
+}
+
+@code {
+    private List<DriverDTO>? drivers = Enumerable.Empty<DriverDTO>().ToList();
+
+    protected override async Task OnInitializedAsync()
+    {
+        drivers = await ExampleApiService.GetDriversAsync();
+    }
+}

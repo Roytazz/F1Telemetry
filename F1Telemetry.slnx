@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="F1Telemetry.Api/F1Telemetry.Api.csproj" />
+  <Project Path="F1Telemetry.Shared/F1Telemetry.Shared.csproj" />
   <Project Path="F1Telemetry/F1Telemetry.csproj" />
 </Solution>

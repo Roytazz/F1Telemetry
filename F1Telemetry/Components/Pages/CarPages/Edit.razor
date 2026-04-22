@@ -37,7 +37,7 @@ else
                     <label for="driverid" class="form-label">Driver:</label>
                     <InputSelect @bind-Value="Car.DriverId" class="form-control">
                         <option value="">-- Select Driver --</option>
-                        @foreach (var driver in Drivers)
+                        @foreach (var driver in DriverDTOs)
                         {
                             <option value="@driver.Id">@driver.Name</option>
                         }
@@ -60,7 +60,7 @@ else
 
     [SupplyParameterFromForm]
     private Car? Car { get; set; }
-    private IEnumerable<Driver> Drivers { get; set; } = Enumerable.Empty<Driver>();
+    private IEnumerable<DriverDTO> DriverDTOs { get; set; } = Enumerable.Empty<DriverDTO>();
     private IEnumerable<Team> Teams { get; set; } = Enumerable.Empty<Team>();
 
     protected override async Task OnInitializedAsync()
@@ -71,7 +71,7 @@ else
             NavigationManager.NotFound();
         }
 
-        Drivers = await DriverService.GetAll();
+        DriverDTOs = await DriverService.GetAll();
         Teams = await TeamService.GetAll();
     }
 

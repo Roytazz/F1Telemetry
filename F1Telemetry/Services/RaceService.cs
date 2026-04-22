@@ -19,4 +19,14 @@ public class RaceService : BaseCrudService<Race>
                 .ToListAsync();
         });
     }
+
+    public override async Task<Race?> GetById(int id)
+    {
+        return await ExecuteAsync(async (context) =>
+        {
+            return await context.Set<Race>()
+                .Include(r => r.Track)
+                .FirstOrDefaultAsync(r => r.Id == id);
+        });
+    }
 }

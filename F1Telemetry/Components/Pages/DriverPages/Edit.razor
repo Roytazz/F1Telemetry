@@ -1,6 +1,7 @@
 @page "/drivers/edit"
 @inject DriverService DriverService
 @inject NavigationManager NavigationManager
+@rendermode InteractiveServer
 
 <PageTitle>Edit</PageTitle>
 
@@ -16,7 +17,7 @@ else
 {
     <div class="row">
         <div class="col-md-4">
-            <EditForm method="post" Model="Driver" OnValidSubmit="UpdateDriver" FormName="edit" Enhance>
+            <EditForm Model="Driver" OnValidSubmit="UpdateDriver">
                 <DataAnnotationsValidator />
                 <ValidationSummary role="alert"/>
                 <input type="hidden" name="Driver.Id" value="@Driver.Id" />
@@ -60,7 +61,7 @@ else
     private int Id { get; set; }
 
     [SupplyParameterFromForm]
-    private Driver? Driver { get; set; }
+    private DriverDTO? Driver { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
