@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using F1Telemetry.Api.Models;
 using F1Telemetry.Api.Database;
 using F1Telemetry.Shared.DTOs;
+using F1Telemetry.Api.Repository;
 
 namespace F1Telemetry.Api.Controllers;
 
@@ -10,7 +11,8 @@ namespace F1Telemetry.Api.Controllers;
 [Route("api/[controller]")]
 public class DriversController : BaseController<Driver, DriverDTO>
 {
-    public DriversController(IDbContextFactory<F1TelemetryDbContext> dbFactory) : base(dbFactory)
+    public DriversController(IDbContextFactory<F1TelemetryDbContext> dbFactory, IRepository<Driver> repository) 
+        : base(dbFactory, repository)
     {
     }
 }

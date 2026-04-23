@@ -12,9 +12,9 @@
 <hr />
 <div class="row">
     <div class="col-md-4">
-        <EditForm Model="Race" OnValidSubmit="AddRace">
+        <EditForm EditContext="EditContext" OnValidSubmit="AddRace">
             <DataAnnotationsValidator />
-            <ValidationSummary class="text-danger" role="alert"/>
+            <!--<ValidationSummary class="text-danger" role="alert"/>-->
             <div class="mb-3">
                 <label for="date" class="form-label">Date:</label> 
                 <InputDate id="date" @bind-Value="Race.Date" class="form-control" Type="InputDateType.DateTimeLocal" /> 
@@ -41,19 +41,46 @@
 </div>
 
 @code {
+
+    [CascadingParameter]
+    private EditContext EditContext { get; set; } = default!;
+    private ValidationMessageStore _validation = default!;
+
     private RaceDTO Race { get; set; } = default!;
 
     private IEnumerable<TrackDTO> Tracks { get; set; } = Enumerable.Empty<TrackDTO>();
 
+    protected override void OnInitialized()
+    {
+        Race ??= new RaceDTO();
+        EditContext = new EditContext(Race);
+        _validation = new ValidationMessageStore(EditContext);
+    }
+
     protected override async Task OnInitializedAsync()
     {
-        Race ??= new RaceDTO() { Track = new TrackDTO() };
         Tracks = await TrackService.GetAll();
     }
 
     private async Task AddRace()
     {
+        Validate();
+        if (!EditContext.Validate()) 
+        {
+            return;
+        }
+
         await RaceService.Create(Race);
         NavigationManager.NavigateTo("/races");
+    }
+    
+    private void Validate()
+    {
+        _validation.Clear();
+
+        if (Race.Track.Id == 0)
+            _validation.Add(() => Race.Track.Id, "Select a track.");
+
+        EditContext.NotifyValidationStateChanged();
     }
 }

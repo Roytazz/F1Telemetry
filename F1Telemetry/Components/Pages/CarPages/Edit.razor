@@ -27,7 +27,7 @@ else
                     <label for="teamid" class="form-label">Team:</label>
                     <InputSelect @bind-Value="Car.Team.Id" class="form-control">
                         <option value="">-- Select Team --</option>
-                        @foreach (var team in Teams)
+                        @foreach (TeamDTO team in Teams)
                         {
                             <option value="@team.Id">@team.Name</option>
                         }
@@ -38,7 +38,7 @@ else
                     <label for="driverid" class="form-label">Driver:</label>
                     <InputSelect @bind-Value="Car.Driver.Id" class="form-control">
                         <option value="">-- Select Driver --</option>
-                        @foreach (var driver in DriverDTOs)
+                        @foreach (DriverDTO driver in DriverDTOs)
                         {
                             <option value="@driver.Id">@driver.Name</option>
                         }

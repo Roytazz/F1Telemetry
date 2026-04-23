@@ -13,9 +13,9 @@
 <hr />
 <div class="row">
     <div class="col-md-4">
-        <EditForm Model="Car" OnValidSubmit="AddCar">
+        <EditForm EditContext="@EditContext" OnValidSubmit="AddCar">
             <DataAnnotationsValidator />
-            <ValidationSummary class="text-danger" role="alert"/>
+            <!--<ValidationSummary class="text-danger" role="alert"/>-->
             <div class="mb-3">
                 <label for="driverid" class="form-label">Driver:</label> 
                 <InputSelect @bind-Value="Car.Driver.Id" class="form-control">
@@ -53,24 +53,51 @@
 </div>
 
 @code {
+
+    [CascadingParameter]
+    private EditContext EditContext { get; set; } = default!;
+    private ValidationMessageStore _validation = default!;
+
     private CarDTO Car { get; set; } = default!;
 
     private IEnumerable<TeamDTO> Teams { get; set; } = Enumerable.Empty<TeamDTO>();
     private IEnumerable<DriverDTO> DriverDTOs { get; set; } = Enumerable.Empty<DriverDTO>();
 
+    protected override void OnInitialized()
+    {
+        Car ??= new CarDTO();
+        EditContext = new EditContext(Car);
+        _validation = new ValidationMessageStore(EditContext);
+    }
+
     protected override async Task OnInitializedAsync() 
     {
-        Car ??= new CarDTO() { 
-            Driver = new DriverDTO(), 
-            Team = new TeamDTO() 
-        };
         Teams = await TeamService.GetAll();
         DriverDTOs = await DriverService.GetAll();
     }
 
     private async Task AddCar()
     {
+        Validate();
+        if (!EditContext.Validate()) 
+        {
+            return;
+        }
+
         await CarService.Create(Car);
         NavigationManager.NavigateTo("/cars");
+    }
+
+    private void Validate()
+    {
+        _validation.Clear();
+
+        if (Car.Driver.Id == 0)
+            _validation.Add(() => Car.Driver.Id, "Select a driver");
+
+        if (Car.Team.Id == 0)
+            _validation.Add(() => Car.Team.Id, "Select a team");
+
+        EditContext.NotifyValidationStateChanged();
     }
 }
