@@ -6,5 +6,5 @@ public class RaceDTO
 {
     public int Id { get; set; }
     public DateTime Date { get; set; }
-    public TrackDTO Track { get; set; } = new TrackDTO();
+    public IdAndDescriptionDTO Track { get; set; } = new IdAndDescriptionDTO();
 }

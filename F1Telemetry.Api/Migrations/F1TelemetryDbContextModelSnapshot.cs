@@ -37,7 +37,7 @@ namespace F1Telemetry.Api.Migrations
                     b.Property<int>("Number")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("TeamId")
+                    b.Property<int?>("TeamId")
                         .HasColumnType("INTEGER");
 
                     b.Property<double>("TireWearIndex")
@@ -154,9 +154,7 @@ namespace F1Telemetry.Api.Migrations
                 {
                     b.HasOne("F1Telemetry.Api.Models.Team", "Team")
                         .WithMany("Drivers")
-                        .HasForeignKey("TeamId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("TeamId");
 
                     b.Navigation("Team");
                 });

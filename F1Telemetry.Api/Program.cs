@@ -12,7 +12,9 @@ builder.Services.AddControllers();
 builder.Services.AddCors(options => options.AddPolicy("AllowAll", p => p.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod()));
 
 builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>))
-    .AddScoped<DriverRepository>();
+    .AddScoped<DriverRepository>()
+    .AddScoped<RaceRepository>()
+    .AddScoped<TeamRepository>();
 
 builder.Services.AddHostedService<RaceSimulationHostedService>();
 

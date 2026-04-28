@@ -19,7 +19,7 @@
     <TemplateColumn Title="Team">
         @if (context.Team != null)
         {
-            <span> @context.Team.Name </span>
+            <span> @context.Team.Description </span>
         }
     </TemplateColumn>
     <PropertyColumn Property="driver => driver.TireWearIndex" />

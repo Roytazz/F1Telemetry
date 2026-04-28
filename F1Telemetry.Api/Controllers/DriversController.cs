@@ -18,4 +18,12 @@ public class DriversController : BaseController<Driver, DriverDTO>
     {
         _driverRepository = repository;
     }
+    
+    [HttpGet("available")]
+    public virtual async Task<ActionResult<IEnumerable<DriverDTO>>> GetAvailable()
+    {
+        IEnumerable<Driver> list = await _driverRepository.GetAvailable();
+        IEnumerable<DriverDTO> dtoList = list.Select(m => m.MapToDTO(m));
+        return Ok(dtoList);
+    }
 }

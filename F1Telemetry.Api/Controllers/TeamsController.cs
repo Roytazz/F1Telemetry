@@ -11,7 +11,7 @@ namespace F1Telemetry.Api.Controllers;
 [Route("api/[controller]")]
 public class TeamsController : BaseController<Team, TeamDTO>
 {
-    public TeamsController(IDbContextFactory<F1TelemetryDbContext> dbFactory, IRepository<Team> repository) 
+    public TeamsController(IDbContextFactory<F1TelemetryDbContext> dbFactory, TeamRepository repository) 
         : base(dbFactory, repository)
     {
     }

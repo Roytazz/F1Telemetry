@@ -1,6 +1,3 @@
-using System;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 using F1Telemetry.Shared.DTOs;
 
 namespace F1Telemetry.Api.Models;
@@ -19,8 +16,7 @@ public class Driver : IModelWithId, IMapper<Driver, DriverDTO>
     
     public double CornerIndex { get; set; }
 
-    [Required]
-    public int TeamId { get; set; }
+    public int? TeamId { get; set; }
     public Team? Team { get; set; }
 
     public DriverDTO MapToDTO(Driver model) => new DriverDTO
@@ -31,7 +27,7 @@ public class Driver : IModelWithId, IMapper<Driver, DriverDTO>
         Number = model.Number,
         TireWearIndex = model.TireWearIndex,
         CornerIndex = model.CornerIndex,
-        Team = model.Team != null ? new Team().MapToDTO(model.Team) : new TeamDTO()
+        Team = model.Team != null ? new IdAndDescriptionDTO() { Id = model.Team.Id, Description = model.Team.Name } : new IdAndDescriptionDTO()
     };
 
     public Driver MapFromDTO(DriverDTO dto) => new Driver

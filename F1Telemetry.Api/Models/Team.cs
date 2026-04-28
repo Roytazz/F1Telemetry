@@ -1,5 +1,3 @@
-using System;
-using System.ComponentModel.DataAnnotations.Schema;
 using F1Telemetry.Shared.DTOs;
 
 namespace F1Telemetry.Api.Models;
@@ -16,13 +14,16 @@ public class Team : IModelWithId, IMapper<Team, TeamDTO>
 
     public double PerformanceIndex { get; set; }
 
+    public ICollection<Driver> Drivers { get; set; } = new List<Driver>();
+
     public Team MapFromDTO(TeamDTO dto) => new Team
     {
         Id = dto.Id,
         Name = dto.Name,
         Color = dto.Color,
         Icon = dto.Icon,
-        PerformanceIndex = dto.PerformanceIndex
+        PerformanceIndex = dto.PerformanceIndex,
+        Drivers = dto.Drivers.Select(d => new Driver() { Id = (int)d.Id! }).ToList()
     };
 
     public TeamDTO MapToDTO(Team model) => new TeamDTO
@@ -31,6 +32,7 @@ public class Team : IModelWithId, IMapper<Team, TeamDTO>
         Name = model.Name,
         Color = model.Color,
         Icon = model.Icon,
-        PerformanceIndex = model.PerformanceIndex
+        PerformanceIndex = model.PerformanceIndex,
+        Drivers = model.Drivers.Select(d => new IdAndDescriptionDTO() { Id = d.Id, Description = d.Name })
     };
 }

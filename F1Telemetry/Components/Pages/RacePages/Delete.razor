@@ -22,7 +22,7 @@
         </dl>
         <dl class="row">
             <dt class="col-sm-2">TrackId</dt>
-            <dd class="col-sm-10">@_race.Track.Name</dd>
+            <dd class="col-sm-10">@_race.Track.Description</dd>
         </dl>
         <EditForm Model="_race" OnValidSubmit="DeleteRace">
             <button type="submit" class="btn btn-danger" disabled="@(_race is null)">Delete</button> |

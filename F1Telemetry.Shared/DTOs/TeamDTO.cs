@@ -9,5 +9,5 @@ public class TeamDTO
     public string Color { get; set; } = string.Empty;
     public string Icon { get; set; } = string.Empty;
     public double PerformanceIndex { get; set; }
-    public IEnumerable<DriverDTO> Drivers { get; set; } = Enumerable.Empty<DriverDTO>();
+    public IEnumerable<IdAndDescriptionDTO> Drivers { get; set; } = Enumerable.Empty<IdAndDescriptionDTO>();
 }

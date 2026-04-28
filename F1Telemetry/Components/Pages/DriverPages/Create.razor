@@ -12,9 +12,9 @@
 <hr />
 <div class="row">
     <div class="col-md-4">
-        <EditForm EditContext="EditContext" OnValidSubmit="AddDriver">
+        <EditForm Model="Driver" OnValidSubmit="AddDriver">
             <DataAnnotationsValidator />
-            <!--<ValidationSummary class="text-danger" role="alert"/>-->
+            <ValidationSummary class="text-danger" role="alert"/>
             <div class="mb-3">
                 <label for="name" class="form-label">Name:</label> 
                 <InputText id="name" @bind-Value="Driver.Name" class="form-control" /> 
@@ -39,18 +39,7 @@
                 <label for="cornerindex" class="form-label">CornerIndex:</label> 
                 <InputNumber id="cornerindex" @bind-Value="Driver.CornerIndex" class="form-control" /> 
                 <ValidationMessage For="() => Driver.CornerIndex" class="text-danger" /> 
-            </div>   
-            <div class="mb-3"> 
-                <label class="form-label">Multiple Car test:</label> 
-                <InputSelect class="form-control" @bind-Value="Driver.Team.Id"> 
-                    <option value="">-- Select Team --</option>
-                    @foreach (TeamDTO team in Teams) 
-                    { 
-                        <option value="@team.Id">@team.Name</option> 
-                    } 
-                </InputSelect> 
-                <ValidationMessage For="() => Driver.Team.Id" class="text-danger" /> 
-            </div>         
+            </div>          
             <button type="submit" class="btn btn-primary">Create</button>
         </EditForm>
     </div>
@@ -61,45 +50,16 @@
 </div>
 
 @code {
-
-    [CascadingParameter]
-    private EditContext EditContext { get; set; } = default!;
-    private ValidationMessageStore _validation = default!;
-
     private DriverDTO Driver { get; set; } = default!;
-    private IEnumerable<TeamDTO> Teams { get; set; } = Enumerable.Empty<TeamDTO>();
 
     protected override void OnInitialized() 
     { 
         Driver ??= new DriverDTO();
-        EditContext = new EditContext(Driver);
-        _validation = new ValidationMessageStore(EditContext);
     }
-
-    protected override async Task OnInitializedAsync()
-    {
-        Teams = await TeamService.GetAll();
-    } 
 
     private async Task AddDriver()
     {
-        Validate();
-        if (!EditContext.Validate()) 
-        {
-            return;
-        }
-        
         await DriverService.Create(Driver);
         NavigationManager.NavigateTo("/drivers");
-    }
-    
-    private void Validate()
-    {
-        _validation.Clear();
-
-        if (Driver.Team.Id == 0)
-            _validation.Add(() => Driver.Team.Id, "Select a team.");
-
-        EditContext.NotifyValidationStateChanged();
     }
 }

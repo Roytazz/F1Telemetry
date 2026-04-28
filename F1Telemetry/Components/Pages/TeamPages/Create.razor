@@ -35,6 +35,19 @@
                 <InputNumber id="performanceindex" @bind-Value="Team.PerformanceIndex" class="form-control" /> 
                 <ValidationMessage For="() => Team.PerformanceIndex" class="text-danger" /> 
             </div>   
+                 
+            <div class="mb-3">
+                <label class="form-label">@(SelectableDrivers.Count == 0 ? "No drivers available" : "Drivers:")</label>
+                @foreach (DriverDTO driver in SelectableDrivers)
+                {
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox"
+                            checked="@SelectedDriverIds.Contains(driver.Id)"
+                            @onchange="e => ToggleDriver(driver.Id, e)" />
+                        <label class="form-check-label">@driver.Name</label>
+                    </div>
+                }
+            </div>     
             <button type="submit" class="btn btn-primary">Create</button>
         </EditForm>
     </div>
@@ -47,11 +60,38 @@
 @code {
     private TeamDTO Team { get; set; } = default!;
 
-    protected override void OnInitialized() => Team ??= new TeamDTO();
+    private List<int> SelectedDriverIds = new List<int>();
+    private List<DriverDTO> SelectableDrivers = new List<DriverDTO>();
+
+    protected override void OnInitialized() 
+    {
+        Team ??= new TeamDTO();
+    } 
+
+    protected override async Task OnInitializedAsync()
+    {
+        SelectableDrivers.AddRange(await DriverService.GetAvailable());
+    }
 
     private async Task AddTeam()
     {
+        Team!.Drivers = SelectedDriverIds.Select(x => new IdAndDescriptionDTO() { Id = x });
         await TeamService.Create(Team);
         NavigationManager.NavigateTo("/teams");
+    }
+    
+    private void ToggleDriver(int driverId, ChangeEventArgs e)
+    {
+        bool isChecked = (bool)e.Value!;
+
+        if (isChecked)
+        {
+            if (!SelectedDriverIds.Contains(driverId))
+                SelectedDriverIds.Add(driverId);
+        }
+        else
+        {
+            SelectedDriverIds.Remove(driverId);
+        }
     }
 }

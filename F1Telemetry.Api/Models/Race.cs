@@ -18,13 +18,13 @@ public class Race : IModelWithId, IMapper<Race, RaceDTO>
     {
         Id = dto.Id,
         Date = dto.Date,
-        TrackId = dto.Track.Id
+        TrackId = (int)dto.Track.Id!
     };
 
     public RaceDTO MapToDTO(Race model) => new RaceDTO
     {
         Id = model.Id,
         Date = model.Date,
-        Track = model.Track != null ? new Track().MapToDTO(model.Track) : new TrackDTO()
+        Track = model.Track != null ? new IdAndDescriptionDTO() { Id = model.Track.Id, Description = model.Track.Name } : new IdAndDescriptionDTO()
     };
 }

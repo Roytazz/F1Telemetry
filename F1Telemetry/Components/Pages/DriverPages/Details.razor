@@ -19,10 +19,11 @@
             <dd class="col-sm-10">@_driver.Name</dd>
             <dt class="col-sm-2">Abbriviation</dt>
             <dd class="col-sm-10">@_driver.Abbriviation</dd>
+            <dt class="col-sm-2">Team</dt>
             <dd class="col-sm-10">
                 @if(_driver.Team is not null) 
                 {
-                    @_driver.Team.Name
+                    @_driver.Team.Description
                 }
             </dd>
             <dt class="col-sm-2">Number</dt>

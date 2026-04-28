@@ -8,12 +8,15 @@ namespace F1Telemetry.Api.HostedServices;
 public class RaceSimulationHostedService : IHostedService, IDisposable
 {
     private readonly ILogger<RaceSimulationHostedService> _logger;
+    private readonly IRepository<LapTelemetry> _lapTimeRepository;
+
     private Timer? _timer = null;
     private RaceSimulation _raceSimulation;
 
-    public RaceSimulationHostedService(ILogger<RaceSimulationHostedService> logger)
+    public RaceSimulationHostedService(ILogger<RaceSimulationHostedService> logger, IRepository<LapTelemetry> lapTimeRepository)
     {
         _logger = logger;
+        _lapTimeRepository = lapTimeRepository;
         _raceSimulation = new RaceSimulation();
     }
 

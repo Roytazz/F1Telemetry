@@ -30,4 +30,14 @@ public class DriverRepository : Repository<Driver>
                 .FirstOrDefaultAsync(r => r.Id == id);
         });
     }
+    
+    public async Task<IEnumerable<Driver>> GetAvailable()
+    {
+        return await ExecuteAsync(async (context) =>
+        {
+            return await context.Set<Driver>()
+                .Where(r => r.TeamId == null)
+                .ToListAsync();
+        });
+    }
 }

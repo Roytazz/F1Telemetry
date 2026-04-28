@@ -47,15 +47,6 @@ else
                     <InputNumber id="cornerindex" @bind-Value="Driver.CornerIndex" class="form-control" />
                     <ValidationMessage For="() => Driver.CornerIndex" class="text-danger" />
                 </div>  
-            <div class="mb-3"> 
-                <label class="form-label">Multiple Car test:</label> 
-                <InputSelect class="form-control" @bind-Value="Driver.Team.Id"> 
-                    @foreach (TeamDTO team in Teams) 
-                    { 
-                        <option value="@team.Id">@team.Name</option> 
-                    } 
-                </InputSelect> 
-            </div> 
                 <button type="submit" class="btn btn-primary">Save</button>
             </EditForm>
         </div>
@@ -72,7 +63,6 @@ else
 
     [SupplyParameterFromForm]
     private DriverDTO? Driver { get; set; }
-    private IEnumerable<TeamDTO> Teams { get; set; } = Enumerable.Empty<TeamDTO>();
 
     protected override async Task OnInitializedAsync()
     {
@@ -81,8 +71,6 @@ else
         {
             NavigationManager.NotFound();
         }
-        
-        Teams = await TeamService.GetAll();
     }
     
     private async Task UpdateDriver()
