@@ -12,7 +12,6 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
 builder.Services
-    .AddScoped<CarService>()
     .AddScoped<DriverService>()
     .AddScoped<LapTimeService>()
     .AddScoped<RaceService>()

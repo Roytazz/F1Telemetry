@@ -19,7 +19,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Repository\" />
+    <Folder Include="HostedServices\" />
+    <Folder Include="Migrations\" />
   </ItemGroup>
 
 </Project>

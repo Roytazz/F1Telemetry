@@ -7,7 +7,7 @@ namespace F1Telemetry.Classes;
 [NotMapped]
 public class CarPosition
 {
-    public CarDTO Car { get; set; }
+    public DriverDTO Driver { get; set; }
 
     public double Position { get; set; }
 
@@ -15,14 +15,17 @@ public class CarPosition
     
     public bool JustWrapped { get; set; } //Temp
 
+    public string Color { get; set; }
+
     public CarPosition(int id, string name, double position, string color, string icon)
     {
-        Car = new CarDTO {
+        Driver = new DriverDTO {
             Id = id, 
-            Driver = new DriverDTO { Name = id.ToString(), Abbriviation = id.ToString() },
-            Team = new TeamDTO { Color = color }
+            Abbriviation = id.ToString()
+            /*Team = new TeamDTO { Color = color }*/
         };
         Position = position;
         Icon = icon;
+        Color = color;
     }
 }

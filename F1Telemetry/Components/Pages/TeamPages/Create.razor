@@ -1,5 +1,6 @@
 @page "/teams/create"
 @inject TeamService TeamService
+@inject DriverService DriverService
 @inject NavigationManager NavigationManager
 @rendermode InteractiveServer
 
@@ -33,7 +34,7 @@
                 <label for="performanceindex" class="form-label">PerformanceIndex:</label> 
                 <InputNumber id="performanceindex" @bind-Value="Team.PerformanceIndex" class="form-control" /> 
                 <ValidationMessage For="() => Team.PerformanceIndex" class="text-danger" /> 
-            </div>    
+            </div>   
             <button type="submit" class="btn btn-primary">Create</button>
         </EditForm>
     </div>

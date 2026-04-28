@@ -7,8 +7,8 @@
 
     @foreach (CarPosition carPosition in CarPositions ?? Enumerable.Empty<CarPosition>())
     {
-        <div class="car-marker" style="@GetCarMarkerStyle(carPosition.Position)" title="@carPosition.Car.Driver.Name">
-            <div class="car-icon @(carPosition.JustWrapped ? "no-transition" : "")" style="@GetCarIconStyle(carPosition.Position, carPosition.Car.Team.Color)">
+        <div class="car-marker" style="@GetCarMarkerStyle(carPosition.Position)" title="@carPosition.Driver.Name">
+            <div class="car-icon @(carPosition.JustWrapped ? "no-transition" : "")" style="@GetCarIconStyle(carPosition.Position, carPosition.Color)">
                 @GetCarIconContent(carPosition)
             </div>
         </div>
@@ -36,8 +36,8 @@
 
     private string GetCarIconContent(CarPosition carPosition)
     {
-        return !string.IsNullOrWhiteSpace(carPosition.Car.Driver.Abbriviation)
-            ? carPosition.Car.Driver.Abbriviation
+        return !string.IsNullOrWhiteSpace(carPosition.Driver.Abbriviation)
+            ? carPosition.Driver.Abbriviation
             : !string.IsNullOrWhiteSpace(carPosition.Icon)
                 ? carPosition.Icon
                 : "🚗";

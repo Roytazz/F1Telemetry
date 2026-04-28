@@ -16,6 +16,12 @@
     <PropertyColumn Property="driver => driver.Name" />
     <PropertyColumn Property="driver => driver.Abbriviation" />
     <PropertyColumn Property="driver => driver.Number" />
+    <TemplateColumn Title="Team">
+        @if (context.Team != null)
+        {
+            <span> @context.Team.Name </span>
+        }
+    </TemplateColumn>
     <PropertyColumn Property="driver => driver.TireWearIndex" />
     <PropertyColumn Property="driver => driver.CornerIndex" />
 

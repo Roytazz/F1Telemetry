@@ -1,4 +1,5 @@
 using F1Telemetry.Api.Database;
+using F1Telemetry.Api.HostedServices;
 using F1Telemetry.Api.Repository;
 using Microsoft.EntityFrameworkCore;
 
@@ -11,8 +12,9 @@ builder.Services.AddControllers();
 builder.Services.AddCors(options => options.AddPolicy("AllowAll", p => p.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod()));
 
 builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>))
-    .AddScoped<CarRepository>()
-    .AddScoped<RaceRepository>();
+    .AddScoped<DriverRepository>();
+
+builder.Services.AddHostedService<RaceSimulationHostedService>();
 
 var app = builder.Build();
 

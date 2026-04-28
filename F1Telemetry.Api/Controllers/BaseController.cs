@@ -1,7 +1,6 @@
 using F1Telemetry.Api.Database;
 using F1Telemetry.Api.Models;
 using F1Telemetry.Api.Repository;
-using F1Telemetry.Shared.DTOs;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -11,7 +10,7 @@ public class BaseController<TModel, TDTO> : ControllerBase
      where TModel : class, IModelWithId, IMapper<TModel, TDTO>, new()
 {
     private readonly IDbContextFactory<F1TelemetryDbContext> _dbFactory;
-    private readonly IRepository<TModel> _repository;
+    protected readonly IRepository<TModel> _repository;
 
     public BaseController(IDbContextFactory<F1TelemetryDbContext> dbFactory, IRepository<TModel> repository)
     {

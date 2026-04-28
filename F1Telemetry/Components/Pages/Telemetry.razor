@@ -2,7 +2,6 @@
 @using F1Telemetry.Components.Shared
 @using F1Telemetry.Classes
 @using F1Telemetry.Services
-@inject CarService CarService
 @rendermode InteractiveServer
 @implements IDisposable
 
@@ -17,8 +16,8 @@
         <div class="list-group">
             @foreach (CarPosition carPosition in _carPositions)
             {
-                <div class="list-group-item d-flex justify-content-between align-items-center" @key="carPosition.Car.Id">
-                    <span>@carPosition.Car.Driver.Name</span>
+                <div class="list-group-item d-flex justify-content-between align-items-center" @key="carPosition.Driver.Id">
+                    <span>@carPosition.Driver.Name</span>
                     <span class="text-muted">@carPosition.Position.ToString("0")%</span>
                 </div>
             }

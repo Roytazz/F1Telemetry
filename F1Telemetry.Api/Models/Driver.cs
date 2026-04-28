@@ -19,11 +19,9 @@ public class Driver : IModelWithId, IMapper<Driver, DriverDTO>
     
     public double CornerIndex { get; set; }
 
-    [NotMapped]
-    public Team? Team => Car?.Team;
-
-    [NotMapped]
-    public Car? Car { get; set; }
+    [Required]
+    public int TeamId { get; set; }
+    public Team? Team { get; set; }
 
     public DriverDTO MapToDTO(Driver model) => new DriverDTO
     {
@@ -32,7 +30,8 @@ public class Driver : IModelWithId, IMapper<Driver, DriverDTO>
         Abbriviation = model.Abbriviation,
         Number = model.Number,
         TireWearIndex = model.TireWearIndex,
-        CornerIndex = model.CornerIndex
+        CornerIndex = model.CornerIndex,
+        Team = model.Team != null ? new Team().MapToDTO(model.Team) : new TeamDTO()
     };
 
     public Driver MapFromDTO(DriverDTO dto) => new Driver
@@ -42,6 +41,7 @@ public class Driver : IModelWithId, IMapper<Driver, DriverDTO>
         Abbriviation = dto.Abbriviation,
         Number = dto.Number,
         TireWearIndex = dto.TireWearIndex,
-        CornerIndex = dto.CornerIndex
+        CornerIndex = dto.CornerIndex,
+        TeamId = dto.Team.Id
     };
 }

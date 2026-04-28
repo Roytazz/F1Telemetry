@@ -1,6 +1,5 @@
 using System;
 using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 using F1Telemetry.Shared.DTOs;
 
 namespace F1Telemetry.Api.Models;

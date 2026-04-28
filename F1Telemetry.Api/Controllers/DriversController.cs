@@ -11,8 +11,11 @@ namespace F1Telemetry.Api.Controllers;
 [Route("api/[controller]")]
 public class DriversController : BaseController<Driver, DriverDTO>
 {
-    public DriversController(IDbContextFactory<F1TelemetryDbContext> dbFactory, IRepository<Driver> repository) 
+    private DriverRepository _driverRepository;
+
+    public DriversController(IDbContextFactory<F1TelemetryDbContext> dbFactory, DriverRepository repository) 
         : base(dbFactory, repository)
     {
+        _driverRepository = repository;
     }
 }

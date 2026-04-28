@@ -11,35 +11,14 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace F1Telemetry.Api.Migrations
 {
     [DbContext(typeof(F1TelemetryDbContext))]
-    [Migration("20260422131114_init")]
-    partial class init
+    [Migration("20260428095925_Init")]
+    partial class Init
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.6");
-
-            modelBuilder.Entity("F1Telemetry.Api.Models.Car", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("DriverId")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("TeamId")
-                        .HasColumnType("INTEGER");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("DriverId");
-
-                    b.HasIndex("TeamId");
-
-                    b.ToTable("Car");
-                });
 
             modelBuilder.Entity("F1Telemetry.Api.Models.Driver", b =>
                 {
@@ -61,10 +40,15 @@ namespace F1Telemetry.Api.Migrations
                     b.Property<int>("Number")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("TeamId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<double>("TireWearIndex")
                         .HasColumnType("REAL");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("TeamId");
 
                     b.ToTable("Driver");
                 });
@@ -169,21 +153,13 @@ namespace F1Telemetry.Api.Migrations
                     b.ToTable("Track");
                 });
 
-            modelBuilder.Entity("F1Telemetry.Api.Models.Car", b =>
+            modelBuilder.Entity("F1Telemetry.Api.Models.Driver", b =>
                 {
-                    b.HasOne("F1Telemetry.Api.Models.Driver", "Driver")
-                        .WithMany()
-                        .HasForeignKey("DriverId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("F1Telemetry.Api.Models.Team", "Team")
-                        .WithMany()
+                        .WithMany("Drivers")
                         .HasForeignKey("TeamId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.Navigation("Driver");
 
                     b.Navigation("Team");
                 });
@@ -208,6 +184,11 @@ namespace F1Telemetry.Api.Migrations
                         .IsRequired();
 
                     b.Navigation("Track");
+                });
+
+            modelBuilder.Entity("F1Telemetry.Api.Models.Team", b =>
+                {
+                    b.Navigation("Drivers");
                 });
 #pragma warning restore 612, 618
         }
