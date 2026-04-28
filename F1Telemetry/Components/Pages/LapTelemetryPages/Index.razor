@@ -1,0 +1,31 @@
+@page "/laptelemetry"
+@using Microsoft.AspNetCore.Components.QuickGrid
+@inject LapTelemetryService LapTelemetryService
+@inject NavigationManager NavigationManager
+@rendermode InteractiveServer
+
+<PageTitle>Index</PageTitle>
+
+<h1>Index</h1>
+
+<QuickGrid Class="table" Items="_laptelemetries">
+    <PropertyColumn Property="lapTelemetry => lapTelemetry.Driver" />
+    <PropertyColumn Property="lapTelemetry => lapTelemetry.Driver.Id" />
+    <PropertyColumn Property="lapTelemetry => lapTelemetry.Sector1Time" />
+    <PropertyColumn Property="lapTelemetry => lapTelemetry.Sector2Time" />
+    <PropertyColumn Property="lapTelemetry => lapTelemetry.Sector3Time" />
+    <!--<PropertyColumn Property="laptime => laptime.TotalTime" />-->
+
+    <TemplateColumn Context="lapTelemetry">
+        <a href="@($"laptelemetry/details?id={lapTelemetry.Id}")">Details</a> 
+    </TemplateColumn>
+</QuickGrid>
+
+@code {
+    private IQueryable<LapTelemetryDTO> _laptelemetries = default!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _laptelemetries = (await LapTelemetryService.GetAll()).AsQueryable();
+    }
+}

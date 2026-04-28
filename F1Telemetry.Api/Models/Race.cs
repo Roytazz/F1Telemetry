@@ -14,6 +14,8 @@ public class Race : IModelWithId, IMapper<Race, RaceDTO>
     public int TrackId { get; set; }
     public Track? Track { get; set; }
 
+    public ICollection<LapTelemetry> LapTelemetry { get; set; } = new List<LapTelemetry>();
+
     public Race MapFromDTO(RaceDTO dto) => new Race
     {
         Id = dto.Id,

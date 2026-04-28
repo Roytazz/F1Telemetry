@@ -18,6 +18,8 @@ public class Driver : IModelWithId, IMapper<Driver, DriverDTO>
 
     public int? TeamId { get; set; }
     public Team? Team { get; set; }
+    
+    public ICollection<LapTelemetry> LapTelemetry { get; set; } = new List<LapTelemetry>();
 
     public DriverDTO MapToDTO(Driver model) => new DriverDTO
     {

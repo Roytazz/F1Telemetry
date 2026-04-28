@@ -9,9 +9,9 @@ namespace F1Telemetry.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class LapTimesController : BaseController<LapTelemetry, LapTimeDTO>
+public class LapTelemetryController : BaseController<LapTelemetry, LapTelemetryDTO>
 {
-    public LapTimesController(IDbContextFactory<F1TelemetryDbContext> dbFactory, IRepository<LapTelemetry> repository) 
+    public LapTelemetryController(IDbContextFactory<F1TelemetryDbContext> dbFactory, IRepository<LapTelemetry> repository) 
         : base(dbFactory, repository)
     {
     }

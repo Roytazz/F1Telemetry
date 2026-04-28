@@ -1,5 +1,5 @@
-@page "/laptimes/details"
-@inject LapTimeService LapTimeService
+@page "/laptelemetry/details"
+@inject LapTelemetryService LapTelemetryService
 
 @inject NavigationManager NavigationManager
 
@@ -8,44 +8,43 @@
 <h1>Details</h1>
 
 <div>
-    <h2>LapTime</h2>
+    <h2>Lap Telemetry</h2>
     <hr />
-    @if (laptime is null)
+    @if (lapTelemetry is null)
     {
         <p><em>Loading...</em></p>
     }
     else {
         <dl class="row">
             <dt class="col-sm-2">Driver</dt>
-            <dd class="col-sm-10">@laptime.Driver</dd>
+            <dd class="col-sm-10">@lapTelemetry.Driver</dd>
             <dt class="col-sm-2">DriverId</dt>
-            <dd class="col-sm-10">@laptime.Driver.Id</dd>
+            <dd class="col-sm-10">@lapTelemetry.Driver.Id</dd>
             <dt class="col-sm-2">Sector1Time</dt>
-            <dd class="col-sm-10">@laptime.Sector1Time</dd>
+            <dd class="col-sm-10">@lapTelemetry.Sector1Time</dd>
             <dt class="col-sm-2">Sector2Time</dt>
-            <dd class="col-sm-10">@laptime.Sector2Time</dd>
+            <dd class="col-sm-10">@lapTelemetry.Sector2Time</dd>
             <dt class="col-sm-2">Sector3Time</dt>
-            <dd class="col-sm-10">@laptime.Sector3Time</dd>
+            <dd class="col-sm-10">@lapTelemetry.Sector3Time</dd>
             <!--<dt class="col-sm-2">TotalTime</dt>
             <dd class="col-sm-10">@laptime.TotalTime</dd>-->
         </dl>
         <div>
-            <a href="@($"/laptimes/edit?id={laptime.Id}")">Edit</a> |
-            <a href="@($"/laptimes")">Back to List</a>
+            <a href="@($"/laptelemetry")">Back to List</a>
         </div>
     }
 </div>
 
 @code {
-    private LapTimeDTO? laptime;
+    private LapTelemetryDTO? lapTelemetry;
 
     [SupplyParameterFromQuery]
     private int Id { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
-        laptime = await LapTimeService.GetById(Id);
-        if (laptime is null)
+        lapTelemetry = await LapTelemetryService.GetById(Id);
+        if (lapTelemetry is null)
         {
             NavigationManager.NotFound();
         }

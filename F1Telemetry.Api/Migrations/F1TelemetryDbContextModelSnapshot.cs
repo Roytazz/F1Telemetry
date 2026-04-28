@@ -50,13 +50,22 @@ namespace F1Telemetry.Api.Migrations
                     b.ToTable("Driver");
                 });
 
-            modelBuilder.Entity("F1Telemetry.Api.Models.LapTime", b =>
+            modelBuilder.Entity("F1Telemetry.Api.Models.LapTelemetry", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("DriverId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Lap")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Pitstop")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("RaceId")
                         .HasColumnType("INTEGER");
 
                     b.Property<double>("Sector1Time")
@@ -72,7 +81,9 @@ namespace F1Telemetry.Api.Migrations
 
                     b.HasIndex("DriverId");
 
-                    b.ToTable("LapTime");
+                    b.HasIndex("RaceId");
+
+                    b.ToTable("LapTelemetry");
                 });
 
             modelBuilder.Entity("F1Telemetry.Api.Models.Race", b =>
@@ -159,7 +170,7 @@ namespace F1Telemetry.Api.Migrations
                     b.Navigation("Team");
                 });
 
-            modelBuilder.Entity("F1Telemetry.Api.Models.LapTime", b =>
+            modelBuilder.Entity("F1Telemetry.Api.Models.LapTelemetry", b =>
                 {
                     b.HasOne("F1Telemetry.Api.Models.Driver", "Driver")
                         .WithMany()
@@ -167,7 +178,15 @@ namespace F1Telemetry.Api.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("F1Telemetry.Api.Models.Race", "Race")
+                        .WithMany()
+                        .HasForeignKey("RaceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("Driver");
+
+                    b.Navigation("Race");
                 });
 
             modelBuilder.Entity("F1Telemetry.Api.Models.Race", b =>

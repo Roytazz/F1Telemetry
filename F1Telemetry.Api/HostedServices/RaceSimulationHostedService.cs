@@ -8,15 +8,15 @@ namespace F1Telemetry.Api.HostedServices;
 public class RaceSimulationHostedService : IHostedService, IDisposable
 {
     private readonly ILogger<RaceSimulationHostedService> _logger;
-    private readonly IRepository<LapTelemetry> _lapTimeRepository;
+    private readonly IServiceScopeFactory _scopeFactory;
 
     private Timer? _timer = null;
     private RaceSimulation _raceSimulation;
 
-    public RaceSimulationHostedService(ILogger<RaceSimulationHostedService> logger, IRepository<LapTelemetry> lapTimeRepository)
+    public RaceSimulationHostedService(ILogger<RaceSimulationHostedService> logger, IServiceScopeFactory scopeFactory)
     {
         _logger = logger;
-        _lapTimeRepository = lapTimeRepository;
+        _scopeFactory = scopeFactory;
         _raceSimulation = new RaceSimulation();
     }
 
@@ -31,7 +31,12 @@ public class RaceSimulationHostedService : IHostedService, IDisposable
 
     private void DoWork(object? state)
     {
-        _logger.LogInformation("Timed Hosted Service has completed a unit of work");
+        using (IServiceScope scope = _scopeFactory.CreateScope())
+        {
+            IRepository<LapTelemetry> lapTelemetryRepository = scope.ServiceProvider.GetRequiredService<IRepository<LapTelemetry>>();
+            
+            _logger.LogInformation("Timed Hosted Service has completed a unit of work");
+        }
     }
 
     public Task StopAsync(CancellationToken stoppingToken)

@@ -13,7 +13,7 @@ builder.Services.AddRazorComponents()
 
 builder.Services
     .AddScoped<DriverService>()
-    .AddScoped<LapTimeService>()
+    .AddScoped<LapTelemetryService>()
     .AddScoped<RaceService>()
     .AddScoped<TeamService>()
     .AddScoped<TrackService>();
